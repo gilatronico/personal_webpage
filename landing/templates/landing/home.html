@@ -48,7 +48,7 @@
     </noscript>
     <link rel="preload" as="image" href="{% static 'images/alex-gilabert-foto-perfil-640w.webp' %}"
         imagesrcset="{% static 'images/alex-gilabert-foto-perfil-640w.webp' %} 640w, {% static 'images/alex-gilabert-foto-perfil-960w.webp' %} 960w"
-        imagesizes="(max-width: 1080px) 92vw, 380px" fetchpriority="high">
+        imagesizes="(max-width: 1060px) 64px, 380px" fetchpriority="high">
 
     <!-- Tema antes del primer pintado para evitar el parpadeo claro→oscuro -->
     <script>
@@ -63,7 +63,7 @@
 
     <script type="application/ld+json">{{ person_schema_json|safe }}</script>
 
-    <link rel="stylesheet" href="{% static 'css/home.css' %}?v=32">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}?v=35">
 </head>
 
 <body>
@@ -79,17 +79,20 @@
             <div class="hero-bg" aria-hidden="true"></div>
             <div class="wrap hero-grid">
                 <div class="hero-copy">
-                    <p class="eyebrow" data-i18n="heroEyebrow">Alex Gilabert, Senior Product Manager en Bitpanda</p>
+                    <div class="hero-id">
+                        <span class="hero-avatar" aria-hidden="true"><img src="{% static 'images/alex-gilabert-foto-perfil-640w.webp' %}" alt="" width="64" height="96" decoding="async"></span>
+                        <p class="eyebrow" data-i18n="heroEyebrow">Alex Gilabert, Senior Product Manager en Bitpanda</p>
+                    </div>
                     {% comment %}
                     Titular anterior, para comparar:
                     <h1 class="disp" data-i18n="heroTitleAlt">Construyo productos para la nueva infraestructura del
                         <em class="serif">dinero</em>.</h1>
                     {% endcomment %}
-                    <h1 class="disp" data-i18n="heroTitle">Construyo la infra con la que las instituciones custodian,
-                        tokenizan y operan activos digitales bajo <em class="serif">regulación</em>.</h1>
-                    <p class="hero-lede" data-i18n="heroLede">He integrado custodia en el core banking de un banco, llevado la
-                        Travel Rule a producción bajo MiCA y diseñado la emisión de valores tokenizados en el régimen
-                        piloto DLT.</p>
+                    <h1 class="disp" data-i18n="heroTitle">Convierto la complejidad de los activos digitales en productos
+                        <em class="serif">institucionales</em>.</h1>
+                    <p class="hero-lede" data-i18n="heroLede">Ya he integrado custodia en el core banking de un banco,
+                        puesto en marcha la Travel Rule bajo MiCA y diseñado la emisión de valores tokenizados en el
+                        régimen piloto DLT.</p>
                     <div class="cta-row">
                         <a class="btn btn-primary js-calendar" href="#contacto">
                             <span data-i18n="ctaCall">Agendar una llamada</span>
@@ -136,7 +139,7 @@
                         <img src="{% static 'images/alex-gilabert-foto-perfil-640w.webp' %}"
                             srcset="{% static 'images/alex-gilabert-foto-perfil-640w.webp' %} 640w,
                                     {% static 'images/alex-gilabert-foto-perfil-960w.webp' %} 960w"
-                            sizes="(max-width: 1080px) 92vw, 380px" width="853" height="1280"
+                            sizes="(max-width: 1060px) 64px, 380px" width="853" height="1280"
                             alt="Retrato de Alex Gilabert" data-i18n-alt="photoAlt" fetchpriority="high"
                             decoding="async">
                         {% endif %}
@@ -172,7 +175,7 @@
                                 <span class="rail" aria-hidden="true"><i class="dot"></i><i class="line"></i></span>
                                 <button type="button" class="blk" aria-controls="detail" aria-pressed="false"
                                     data-kind-label="{{ b.kind_label }}">
-                                    <span class="blk-meta mono"><span>{{ b.label }} · {{ b.hash }}</span><span
+                                    <span class="blk-meta mono"><span>{{ b.label }}<span class="blk-hash"> · {{ b.hash }}</span></span><span
                                             class="blk-status">{% if b.kind_label %}{{ b.kind_label }}{% endif %}</span></span>
                                     <span class="blk-role">{{ b.role }}</span>
                                     <span class="blk-org">{{ b.org_short }}{% if b.years %}, {{ b.years }}{% endif %}</span>
@@ -212,18 +215,17 @@
                             {% if b.i != ledger_current %}hidden{% endif %}>
                             <div class="stage-meta">
                                 {% if b.period %}<span class="pill-ok mono">{{ b.period }}</span>{% endif %}
-                                {% if b.kind == 'genesis' %}<span class="pill-kind mono">{{ b.kind_label }}</span>{% endif %}
                                 <span class="muted">{{ b.step }}</span>
                             </div>
                             <h3 class="disp stage-role">{{ b.role }}</h3>
-                            {% if b.evolution %}<p class="mono stage-evo">{{ b.evolution }}</p>{% endif %}
-                            <p class="stage-org{% if b.logo_w and b.logo_w > 80 %} org-wide{% endif %}">
-                                {% if b.logo %}<span class="org-logo" aria-hidden="true"
-                                    style="--logo:url('{% static b.logo %}'); --w:{{ b.logo_w }}px; --h:{{ b.logo_h }}px"></span>{% endif %}
-                                <span>{{ b.org }}</span>
+                            <p class="stage-org">
+                                {% if b.logo %}<span class="org-mark" aria-hidden="true"><span class="org-logo"
+                                    style="--logo:url('{% static b.logo %}'); --w:{{ b.logo_w }}px; --h:{{ b.logo_h }}px"></span></span>{% endif %}
+                                {% if b.url %}<a class="org-name ext-link" href="{{ b.url }}" target="_blank" rel="noopener noreferrer">{{ b.org }}<span aria-hidden="true">&nbsp;↗</span></a>{% else %}<span class="org-name">{{ b.org }}</span>{% endif %}
                             </p>
                             {% if b.subtitle %}<p class="stage-sub">{{ b.subtitle }}</p>{% endif %}
                             {% if b.desc %}<p class="stage-desc">{{ b.desc }}</p>{% endif %}
+                            {% if b.evolution %}<p class="mono stage-evo">{{ b.evolution }}</p>{% endif %}
                             {% if b.bullets %}
                             {% if b.list_title %}<p class="mono stage-list-title">{{ b.list_title }}</p>{% endif %}
                             <ul class="checks">
@@ -241,8 +243,8 @@
                                                 stroke-linejoin="round">
                                                 <path d="M3 7.5l2.5 2.5L11 4.5" />
                                             </svg></span>
-                                        <span class="feed-txt"><b>{{ e.text }}</b>{% if e.detail %}<span>{{ e.detail }}</span>{% endif %}</span>
-                                        <span class="feed-meta mono"><time>{{ e.date }}</time><span class="segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+                                        <span class="feed-txt"><b>{% if e.url %}<a class="ext-link" href="{{ e.url }}" target="_blank" rel="noopener noreferrer">{{ e.text }}<span aria-hidden="true">&nbsp;↗</span></a>{% else %}{{ e.text }}{% endif %}</b>{% if e.detail %}<span>{{ e.detail }}</span>{% endif %}</span>
+                                        <span class="feed-meta mono">{% if e.date %}<time>{{ e.date }}</time>{% endif %}<span class="segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
                                     </li>
                                     {% endfor %}
                                 </ol>
@@ -293,16 +295,16 @@
         <section id="criterio" class="sec" aria-labelledby="howTitle">
             <div class="wrap">
                 <div class="sec-head sec-head-stack">
-                    <h2 class="h2" id="howTitle" data-i18n="howTitle">El producto está donde se cruzan negocio,
-                        tecnología y <em class="serif">regulación</em>.</h2>
-                    <p class="lede" data-i18n="howLede">Conecto equipos de negocio, tecnología y riesgo para
-                        transformar la visión en un roadmap claro. Si falta uno de los tres, el producto no sale.</p>
+                    <h2 class="h2" id="howTitle" data-i18n="howTitle">Donde se cruzan compliance, producto y
+                        <em class="serif">negocio</em>.</h2>
+                    <p class="lede" data-i18n="howLede">Conecto compliance, producto y negocio para convertir la visión
+                        en un roadmap claro. Si falta uno de los tres, no se lanza.</p>
                 </div>
                 <div class="card how" id="how">
                     <div class="how-diagram">
                         <svg viewBox="0 0 520 430" role="img" aria-labelledby="vennTitle">
-                            <title id="vennTitle" data-i18n="vennTitle">Diagrama: el producto está donde se cruzan
-                                negocio, tecnología y regulación</title>
+                            <title id="vennTitle" data-i18n="vennTitle">Diagrama: el roadmap sale donde se cruzan
+                                compliance, producto y negocio</title>
                             <defs>
                                 <radialGradient id="haloGrad">
                                     <stop offset="0" class="halo-stop-a" />
@@ -313,12 +315,12 @@
                             <g class="ring-g" data-i="0">
                                 <circle class="ring" cx="260" cy="290" r="128" style="--c:#2FB37A" />
                                 <text x="260" y="392" text-anchor="middle" class="ring-label"
-                                    data-i18n="lens0">Regulación</text>
+                                    data-i18n="lens0">Compliance</text>
                             </g>
                             <g class="ring-g" data-i="1">
                                 <circle class="ring" cx="335" cy="170" r="128" style="--c:#5A66E0" />
                                 <text x="412" y="64" text-anchor="middle" class="ring-label"
-                                    data-i18n="lens1">Tecnología</text>
+                                    data-i18n="lens1">Producto</text>
                             </g>
                             <g class="ring-g" data-i="2">
                                 <circle class="ring" cx="185" cy="170" r="128" style="--c:#E3A23B" />
@@ -333,25 +335,25 @@
                             <path class="arc" data-i="2" style="--c:#E3A23B" />
                             <circle class="core" cx="260" cy="210" r="36" />
                             <text x="260" y="207" text-anchor="middle" class="core-label"
-                                data-i18n="product">Producto</text>
-                            <text x="260" y="223" text-anchor="middle" class="core-sub mono" id="coreSub" data-i18n="coreSub">regulación</text>
+                                data-i18n="product">Roadmap</text>
+                            <text x="260" y="223" text-anchor="middle" class="core-sub mono" id="coreSub" data-i18n="coreSub">compliance</text>
                         </svg>
                     </div>
                     <div class="how-copy">
                         <div class="tabs" role="tablist" aria-label="Criterios" data-i18n-aria="criteria">
                             <button type="button" role="tab" class="tab" id="tab-0" aria-controls="lensPanel-0"
                                 aria-selected="true" style="--c:#2FB37A"><i class="tab-dot"></i><span
-                                    data-i18n="lens0">Regulación</span><span class="tab-bar"><i></i></span></button>
+                                    data-i18n="lens0">Compliance</span><span class="tab-bar"><i></i></span></button>
                             <button type="button" role="tab" class="tab" id="tab-1" aria-controls="lensPanel-1"
                                 aria-selected="false" tabindex="-1" style="--c:#5A66E0"><i class="tab-dot"></i><span
-                                    data-i18n="lens1">Tecnología</span><span class="tab-bar"><i></i></span></button>
+                                    data-i18n="lens1">Producto</span><span class="tab-bar"><i></i></span></button>
                             <button type="button" role="tab" class="tab" id="tab-2" aria-controls="lensPanel-2"
                                 aria-selected="false" tabindex="-1" style="--c:#E3A23B"><i class="tab-dot"></i><span
                                     data-i18n="lens2">Negocio</span><span class="tab-bar"><i></i></span></button>
                         </div>
                         <div class="lens-panel" role="tabpanel" id="lensPanel-0" aria-labelledby="tab-0"
                             style="--c:#2FB37A">
-                            <h3 class="disp" data-i18n="l0title">La regulación es un requisito de producto, no un trámite
+                            <h3 class="disp" data-i18n="l0title">El compliance es un requisito de producto, no un trámite
                                 final.</h3>
                             <p data-i18n="l0text">Si el cumplimiento llega al final, el producto se rehace. Lo diseño
                                 desde el primer requerimiento, junto a riesgo y legal.</p>
@@ -451,7 +453,8 @@
         <section id="docencia" class="doc" aria-labelledby="teachTitle">
             <div class="wrap">
                 <div class="sec-head">
-                    <h2 class="h2" id="teachTitle" data-i18n="teachTitle">Doy clase de lo que construyo cada día.</h2>
+                    <h2 class="h2" id="teachTitle" data-i18n="teachTitle">Menos teoría de manual, más casos
+                        <em class="serif">reales</em>.</h2>
                     <p class="lede" data-i18n="teachLede">Profesor universitario y formador en activos digitales,
                         blockchain, sistemas financieros y Product Management. Explicar estos conceptos con claridad es
                         parte del mismo trabajo.</p>

@@ -440,7 +440,6 @@ figure {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-left: auto;
 }
 
 .seg-ctl {
@@ -485,30 +484,6 @@ figure {
 
 [data-theme="dark"] .i-moon {
     display: none;
-}
-
-.burger {
-    display: none;
-}
-
-.mobile-menu {
-    border-top: 1px solid var(--line);
-    padding: 8px var(--gutter) 20px;
-    display: flex;
-    flex-direction: column;
-    animation: swap .35s ease-out both;
-}
-
-.mobile-menu a:not(.btn) {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 17px;
-    color: var(--ink);
-    text-decoration: none;
-}
-
-.mobile-menu .btn {
-    margin-top: 16px;
 }
 
 /* ---------- Grano (toda la página) ---------- */
@@ -563,6 +538,32 @@ figure {
 .eyebrow {
     font-size: 16px;
     color: var(--body);
+}
+
+.hero-id {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hero-avatar {
+    display: none;
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--photo-tint);
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+.hero-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% 18%;
+    transform: scale(1.5);
+    transform-origin: 56% 30%;
 }
 
 .hero h1 {
@@ -870,6 +871,8 @@ figure {
     width: 2px;
     flex: 1;
     min-height: 14px;
+    /* baja hasta el nodo del bloque siguiente */
+    margin-bottom: -18px;
     background: var(--d-line-2);
     transition: background-color .3s;
 }
@@ -1014,32 +1017,12 @@ figure {
     width: 10px;
     height: 10px;
     flex-basis: 10px;
-    margin-top: 16px;
+    margin-top: 19px;
     border-radius: 3px;
-}
-
-.blk-row.kind-sidechain .blk,
-.blk-row.kind-staking .blk {
-    padding: 9px 12px;
-}
-
-.blk-row.kind-sidechain .blk {
-    margin-bottom: 8px;
 }
 
 .blk-row.kind-staking .blk {
     margin-bottom: 0;
-}
-
-.blk-row.kind-sidechain .blk-role,
-.blk-row.kind-staking .blk-role {
-    font-size: 14px;
-    margin-top: 4px;
-}
-
-.blk-row.kind-sidechain .blk-org,
-.blk-row.kind-staking .blk-org {
-    font-size: 12.5px;
 }
 
 .blk-row.kind-sidechain.done .rail .dot,
@@ -1286,60 +1269,72 @@ figure {
 }
 
 .stage-evo {
-    margin-top: 10px;
+    margin-top: 12px;
     font-size: 12px;
     color: var(--muted);
 }
 
+/* Fila de empresa: todos los logos van en una caja igual, así el nombre empieza siempre en el mismo punto */
 .stage-org {
     display: flex;
     align-items: center;
     gap: 14px;
     font-size: 15px;
-    line-height: 1.25;
+    line-height: 1.3;
     color: var(--body);
     margin-top: 12px;
     font-weight: 500;
 }
 
-/* Separador fino entre el logo y el nombre; el texto se ajusta en su propia columna */
-.org-logo + span {
-    flex: 1 1 0;
-    min-width: 0;
-    padding-left: 14px;
-    border-left: 1px solid var(--line-2);
+.org-mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 128px;
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
 }
 
-/* Logo de la empresa junto al nombre: monocromo con el color de acento */
+/* Logo monocromo con el color de acento, encajado en la caja sin deformarse */
 .org-logo {
-    display: inline-block;
-    flex: 0 0 auto;
-    width: var(--w);
+    display: block;
+    width: min(var(--w), 100px);
     height: var(--h, 20px);
+    background: var(--accent);
+    -webkit-mask: var(--logo) center / contain no-repeat;
+    mask: var(--logo) center / contain no-repeat;
+}
+
+.org-name { min-width: 0; }
+
+/* Enlace externo sencillo: mismo color que el texto, subrayado fino */
+.ext-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent-ui) 55%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.ext-link:hover,
+.ext-link:focus-visible {
     color: var(--accent);
-    background: currentColor;
-    -webkit-mask: var(--logo) left center / contain no-repeat;
-    mask: var(--logo) left center / contain no-repeat;
+    text-decoration-color: currentColor;
 }
 
-/* Panel estrecho: el logo muy ancho (Sopra Steria) va encima del nombre; el resto sigue en fila
-   y el nombre se ajusta en su propia columna. */
-@container stage (max-width: 470px) {
-    .stage-org.org-wide {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-    }
-    .stage-org.org-wide .org-logo + span {
-        flex: none;
-        padding-left: 0;
-        border-left: 0;
-    }
+/* La flecha del enlace va en la misma línea (no es un subtítulo del hito) */
+.feed-txt b .ext-link span {
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+    color: inherit;
 }
 
-/* Móvil: sin separador, el nombre simplemente a la derecha del logo */
-@container stage (max-width: 360px) {
-    .org-logo + span { padding-left: 0; border-left: 0; }
+@container stage (max-width: 420px) {
+    .stage-org { gap: 12px; font-size: 14px; }
+    .org-mark { flex-basis: 96px; height: 36px; }
+    .org-logo { width: min(var(--w), 76px); }
 }
 
 .stage-sub {
@@ -1349,14 +1344,6 @@ figure {
     font-size: 19px;
     line-height: 1.3;
     color: var(--ink);
-}
-
-.pill-kind {
-    font-size: 12px;
-    color: var(--strong);
-    border: 1px dashed var(--line-2);
-    border-radius: 999px;
-    padding: 3px 10px;
 }
 
 .stage-list-title {
@@ -1754,16 +1741,110 @@ figure {
     margin-top: 8px;
 }
 
-/* Enlace del header al Web3 Lab: página propia con datos en vivo */
-.nav-lab {
+/* Único enlace del header: píldora al Web3 Lab con borde que gira, destello periódico y flecha viva */
+@property --lab-a {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.navlinks a.nav-lab {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 9px;
+    padding: 8px 15px 8px 14px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    opacity: 1;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent-ui) 9%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-ui) 22%, transparent);
+    transition: background-color .25s, box-shadow .25s, transform .25s;
+}
+
+/* Borde de color que da la vuelta */
+.nav-lab::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--lab-a), transparent 0 52%, var(--accent-ui) 76%, var(--mint) 90%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: labSpin 3.6s linear infinite;
+}
+
+/* Destello que cruza la píldora cada pocos segundos */
+.nav-lab::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--accent-ui) 28%, transparent), transparent);
+    transform: translateX(-130%) skewX(-18deg);
+    animation: labShine 5.2s ease-in-out 1.2s infinite;
 }
 
 .nav-lab .live {
-    width: 6px;
-    height: 6px;
+    flex: none;
+    width: 7px;
+    height: 7px;
+}
+
+.nav-lab-arrow {
+    flex: none;
+    color: var(--accent-ui);
+    animation: labNudge 2.4s ease-in-out infinite;
+}
+
+.navlinks a.nav-lab:hover,
+.navlinks a.nav-lab:focus-visible {
+    background: color-mix(in srgb, var(--accent-ui) 16%, transparent);
+    transform: translateY(-1px);
+}
+
+.nav-lab:hover .nav-lab-arrow {
+    animation: none;
+    transform: translateX(4px);
+    transition: transform .2s;
+}
+
+.navlinks a.nav-lab[aria-current="page"] {
+    background: color-mix(in srgb, var(--accent-ui) 14%, transparent);
+}
+
+@keyframes labSpin {
+    to { --lab-a: 360deg; }
+}
+
+@keyframes labShine {
+    0%, 62% { transform: translateX(-130%) skewX(-18deg); }
+    100% { transform: translateX(380%) skewX(-18deg); }
+}
+
+@keyframes labNudge {
+    0%, 55%, 100% { transform: translateX(0); }
+    75% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-lab::before,
+    .nav-lab::after,
+    .nav-lab-arrow { animation: none; }
+    .nav-lab::before { background: var(--accent-ui); opacity: .45; }
+    .nav-lab::after { display: none; }
 }
 
 /* ---------- Web3 Lab ---------- */
@@ -2722,36 +2803,34 @@ figure {
     }
 }
 
-@media (max-width: 1180px) {
-    .navlinks {
-        gap: 6px 18px;
-        font-size: 14px;
-    }
+@media (max-width: 520px) {
+    .nav-row { gap: 8px; }
+    .navlinks a.nav-lab { padding: 8px 12px 8px 11px; gap: 7px; font-size: 14px; }
+    .nav-lab-arrow { display: none; }
+}
+
+/* En móvil las tres cifras van en una fila y los logos en rejilla de 2x2: nada queda suelto */
+@media (max-width: 520px) {
+    .blk-hash { display: none; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .stat { min-width: 0; }
+    .stat dd { font-size: 13px; line-height: 1.35; }
+    .logos-label { flex-basis: 100%; }
+    .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; width: 100%; }
 }
 
 @media (max-width: 1060px) {
 
-    .navlinks,
     .nav-cta {
         display: none !important;
     }
 
-    .burger {
-        display: grid;
-    }
-
     .hero-media {
-        order: -1;
-        justify-content: flex-start;
+        display: none;
     }
 
-    .hero-photo {
-        aspect-ratio: 16 / 10;
-        max-width: none;
-    }
-
-    .hero-photo img {
-        object-position: 55% 22%;
+    .hero-avatar {
+        display: block;
     }
 }
 

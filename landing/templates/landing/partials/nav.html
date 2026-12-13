@@ -1,16 +1,15 @@
-{% comment %}Header global. Contexto: nav_base ('' en la home, '/' o '/en/' fuera), lab_url,
+{% comment %}Header global (solo enlaza al Web3 Lab). Contexto: nav_base ('' en la home, '/' o '/en/' fuera), lab_url,
 lang_es_url, lang_en_url, page, cases, lang.{% endcomment %}
     <!-- NAV -->
     <header class="nav" id="nav">
         <div class="wrap nav-row">
             <a href="{{ nav_base }}#top" class="logo disp" aria-label="AGR. Alex Gilabert, inicio" data-i18n-aria="logoAria">AGR<span>.</span></a>
             <nav class="navlinks" aria-label="Principal" data-i18n-aria="navAria">
-                <a href="{{ nav_base }}#trayectoria" data-i18n="navCareer">Trayectoria</a>
-                {% if cases %}<a href="{{ nav_base }}#casos" data-i18n="navCases">Casos</a>{% endif %}
-                <a href="{{ nav_base }}#criterio" data-i18n="navHow">Cómo trabajo</a>
-                <a href="{{ lab_url }}" class="nav-lab"{% if page == 'web3' %} aria-current="page"{% endif %}><i class="live" aria-hidden="true"></i>Web3 Lab</a>
-                <a href="{{ nav_base }}#docencia" data-i18n="navTeaching">Docencia</a>
-                <a href="{{ nav_base }}#articulos" data-i18n="navArticles">Artículos</a>
+                <a href="{{ lab_url }}" class="nav-lab"{% if page == 'web3' %} aria-current="page"{% endif %}>
+                    <i class="live" aria-hidden="true"></i><span>Web3 Lab</span>
+                    <svg class="nav-lab-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+                </a>
             </nav>
             <div class="nav-tools">
                 <div class="seg-ctl" role="group" aria-label="Idioma / Language">
@@ -31,22 +30,6 @@ lang_es_url, lang_en_url, page, cases, lang.{% endcomment %}
                     </svg>
                 </button>
                 <a class="btn btn-primary btn-sm nav-cta" href="{{ nav_base }}#contacto" data-i18n="navCta">Hablemos</a>
-                <button type="button" class="iconbtn burger" id="burger" aria-label="Abrir menú" aria-expanded="false"
-                    aria-controls="mobileMenu" data-i18n-aria="menuOpen">
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"
-                        aria-hidden="true">
-                        <path d="M2 5h14M2 9h14M2 13h14" />
-                    </svg>
-                </button>
             </div>
         </div>
-        <nav class="mobile-menu" id="mobileMenu" aria-label="Menú" data-i18n-aria="menuAria" hidden>
-            <a href="{{ nav_base }}#trayectoria" data-i18n="navCareer">Trayectoria</a>
-            {% if cases %}<a href="{{ nav_base }}#casos" data-i18n="navCases">Casos</a>{% endif %}
-            <a href="{{ nav_base }}#criterio" data-i18n="navHow">Cómo trabajo</a>
-            <a href="{{ lab_url }}" class="nav-lab"{% if page == 'web3' %} aria-current="page"{% endif %}><i class="live" aria-hidden="true"></i>Web3 Lab</a>
-            <a href="{{ nav_base }}#docencia" data-i18n="navTeaching">Docencia</a>
-            <a href="{{ nav_base }}#articulos" data-i18n="navArticles">Artículos</a>
-            <a class="btn btn-primary" href="{{ nav_base }}#contacto" data-i18n="navCta">Hablemos</a>
-        </nav>
     </header>

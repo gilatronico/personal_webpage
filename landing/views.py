@@ -179,7 +179,8 @@ def _ledger(lang):
     for i, item in enumerate(content.LEDGER):
         kind = item['kind']
         no = item['no']
-        events = [{'date': content.pick(e['date'], lang), 'text': content.pick(e['text'], lang), 'detail': content.pick(e.get('detail'), lang) or ''}
+        events = [{'date': content.pick(e['date'], lang), 'text': content.pick(e['text'], lang), 'detail': content.pick(e.get('detail'), lang) or '',
+                   'url': e.get('url')}
                   for e in item.get('events', [])]
         if not show_todo:
             events = [e for e in events if not content.has_todo(e['date'], e['text'], e['detail'])]
@@ -198,6 +199,7 @@ def _ledger(lang):
             'org_short': field(item, 'org_short'),
             'years': field(item, 'years'),
             'org': field(item, 'org'),
+            'url': item.get('url'),
             'logo': item.get('logo'),
             'logo_w': item.get('logo_w'),
             'logo_h': item.get('logo_h', 20),

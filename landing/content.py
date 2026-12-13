@@ -41,7 +41,7 @@ HERO_PHOTO_CUTOUT = None  # p. ej. 'images/alex-gilabert-recorte.png'
 STATS = [
     {'n': '5+', 'label': {'es': 'años en fintech y Web3', 'en': 'years in fintech and Web3'}},
     {'n': '4', 'label': {'es': 'instituciones (docencia)', 'en': 'institutions (teaching)'}},
-    {'n': '15+', 'label': {'es': 'proyectos', 'en': 'projects'}},
+    {'n': '10+', 'label': {'es': 'proyectos', 'en': 'projects'}},
 ]
 
 # Casos de estudio: Problema → Decisión → Resultado. No inventar métricas.
@@ -102,9 +102,10 @@ EV_TODO = [  # plantilla para futuros bloques sin hitos todavía
 ]
 
 
-def ev(date, es, en, detail_es, detail_en):
-    """Hito del panel "Eventos": título, línea de detalle y fecha (en mono, a la derecha)."""
-    return {'date': date, 'text': {'es': es, 'en': en}, 'detail': {'es': detail_es, 'en': detail_en}}
+def ev(date, es, en, detail_es, detail_en, url=None):
+    """Hito del panel "Eventos": título, línea de detalle y fecha (en mono, a la derecha).
+    Con url, el título es un enlace externo."""
+    return {'date': date, 'text': {'es': es, 'en': en}, 'detail': {'es': detail_es, 'en': detail_en}, 'url': url}
 
 
 # Los hitos van en orden cronológico (el más antiguo primero): el panel los muestra al revés,
@@ -157,7 +158,7 @@ LEDGER = [
         'key': 'onyze', 'kind': 'main', 'no': '#0002', 'hash': '0xc402…77ab',
         'role': 'Head of Product & Digital Assets', 'org_short': 'Onyze', 'years': {'es': '2024', 'en': '2024'},
         'org': {'es': 'Onyze, custodia de activos digitales', 'en': 'Onyze, digital asset custody'},
-        'logo': 'images/companies/onyze.png', 'logo_w': 87,
+        'logo': 'images/companies/onyze.png', 'logo_w': 87, 'url': 'https://www.onyze.com/',
         'period': {'es': 'abr 2024 a may 2026', 'en': 'Apr 2024 to May 2026'},
         # Product Owner abr 2024 – ene 2025; Head of Product desde ene 2025
         'evolution': {'es': 'Product Owner → Head of Product', 'en': 'Product Owner → Head of Product'},
@@ -166,7 +167,9 @@ LEDGER = [
                  'en': 'Product lead for a custody, tokenization and decentralized securities account platform for banks and institutions, with regulatory compliance as a design requirement.'},
         'list_title': None,
         'bullets': [
-            {'es': 'Obtención de la autorización de la Autoridad Financera Andorrana (AFA) para custodia y exchange de activos digitales bajo la Llei 24/2022, primera filial internacional de Onyze',
+            {'es': 'Evolución y diseño de <a href="https://www.onyze.com/es/oy-custodial-connect" target="_blank" rel="noopener noreferrer">Crypto-as-a-service</a> y del módulo cripto de la banca online de <a href="https://creand.ad/es/personas/ahorro-e-inversion/cryptowallet/" target="_blank" rel="noopener noreferrer">Creand (Crèdit Andorrà)</a>',
+             'en': 'Evolution and design of <a href="https://www.onyze.com/es/oy-custodial-connect" target="_blank" rel="noopener noreferrer">Crypto-as-a-service</a> and of the crypto module in <a href="https://creand.ad/es/personas/ahorro-e-inversion/cryptowallet/" target="_blank" rel="noopener noreferrer">Creand (Crèdit Andorrà)</a>\'s online banking'},
+            {'es': 'Obtención de la autorización de la Autoridad Financiera Andorrana (AFA) para custodia y exchange de activos digitales bajo la Llei 24/2022, primera filial internacional de Onyze',
              'en': "Securing the authorisation of the Andorran Financial Authority (AFA) for digital asset custody and exchange under Llei 24/2022, Onyze's first international subsidiary"},
             {'es': 'Plataforma de capital markets para la emisión de deuda y equity tokenizados bajo el régimen piloto DLT, con un ERIR como entidad registradora',
              'en': 'Capital markets platform for issuing tokenized debt and equity under the DLT Pilot Regime, with an ERIR as registrar entity'},
@@ -180,7 +183,8 @@ LEDGER = [
                'Del discovery a producción: datos de ordenante y beneficiario en cada transferencia cripto, como exige el Reglamento de transferencias (TFR) para CASPs.',
                'From discovery to production: originator and beneficiary data on every crypto transfer, as required by the Transfer of Funds Regulation (TFR) for CASPs.'),
             ev('2025', 'Custody-as-a-Service en el core banking de Creand', 'Custody-as-a-Service in the core banking of Creand',
-               'Integración en Avaloq para el banco andorrano', 'Avaloq integration for the Andorran bank'),
+               'Integración en Avaloq para el banco andorrano', 'Avaloq integration for the Andorran bank',
+               url='https://creand.ad/es/personas/ahorro-e-inversion/cryptowallet/'),
         ],
     },
     {
@@ -204,9 +208,10 @@ LEDGER = [
             ev('2026', 'Chain expansion y staking', 'Chain expansion and staking',
                'Nuevas blockchains y productos de staking para clientes institucionales',
                'New blockchains and staking products for institutional clients'),
-            ev('2026', 'Solución non-custodial para Deutsche Bank', 'Non-custodial solution for Deutsche Bank',
-               'Integración de la tecnología de Bitpanda Enterprise en el servicio de custodia cripto institucional del banco',
-               "Integration of Bitpanda Enterprise' technology into the bank's institutional crypto custody service"),
+            ev('2026', 'Deutsche Bank elige Bitpanda Enterprise para su custodia', 'Deutsche Bank selects Bitpanda Enterprise for custody',
+               'Infraestructura modular; el banco mantiene el control de sus claves',
+               'Modular infrastructure; the bank keeps control of its keys',
+               url='https://www.linkedin.com/pulse/deutsche-bank-selects-bitpanda-enterprise-digital-w1eff/'),
         ],
     },
     {
@@ -226,6 +231,8 @@ LEDGER = [
         ],
         'chips': ['Solidity', 'DeFi', {'es': 'Formación', 'en': 'Training'}],
         'events': [
+            ev('', 'Ponencias de activos digitales', 'Talks on digital assets',
+               'Universidad de Alcalá de Henares', 'University of Alcalá de Henares'),
             ev('2022', 'Estrategias de yield farming en DeFi', 'Yield farming strategies in DeFi',
                'Análisis fundamental de protocolos y ejecución', 'Fundamental analysis of protocols and execution'),
             ev('2022', 'Contratos inteligentes en Solidity', 'Smart contracts in Solidity',

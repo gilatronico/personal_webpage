@@ -432,7 +432,8 @@
         coin: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 12h6',
         target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 11.6v.8',
         scale: 'M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z',
-        check: 'M5 12.5l4.5 4.5L19 7.5'
+        check: 'M5 12.5l4.5 4.5L19 7.5',
+        cloud: 'M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5z'
     };
     function icon(name, cls) {
         return '<svg class="' + (cls || 'qz-i') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (IC[name] || IC.spark) + '"/></svg>';
@@ -540,29 +541,60 @@
 
         /* ---- Resultado ---- */
         function compute() {
-            var tot = { self: 0, delegated: 0, noncustodial: 0 }, flags = {}, timeAdd = 0;
+            var tot = { self: 0, delegated: 0, noncustodial: 0 }, flags = {}, timeAdd = 0, contrib = [];
             Q.forEach(function (q) {
                 (st.ans[q.id] || []).forEach(function (id) {
                     var o = optOf(q, id);
                     Object.keys(o.score || {}).forEach(function (k) { tot[k] += o.score[k]; });
                     if (o.flag) flags[o.flag] = 1;
                     timeAdd += o.timeAdd || 0;
+                    contrib.push({ q: q, o: o, s: o.score || {} });
                 });
             });
             var order = Object.keys(tot).sort(function (a, b) { return tot[b] - tot[a]; });
-            var model = tot[order[0]] - tot[order[1]] <= QUIZ.hybridMargin ? 'hybrid' : order[0];
+            var model = tot[order[0]] - tot[order[1]] <= QUIZ.hybridMargin ? 'hybrid' : order[0], forced = false;
             (QUIZ.overrides || []).forEach(function (o) {
-                if ((st.ans[o.question] || []).indexOf(o.option) > -1) model = o.model;
+                if ((st.ans[o.question] || []).indexOf(o.option) > -1) { model = o.model; forced = true; }
             });
-            var licence = (st.ans.licence || [])[0], ownsService = model === 'self' || model === 'hybrid';
+            var one = function (id) { return (st.ans[id] || [])[0]; };
+            var licence = one('licence'), ent = one('entity'), vol = one('volume'), ops = one('ops'), dep = one('deployment');
+            var ownsService = model === 'self' || model === 'hybrid';
             var t = QUIZ.models[model].timeBase + timeAdd + (ownsService && licence === 'none' ? 1 : 0);
             var tl = t < QUIZ.timeThresholds.weeks ? 'weeks' : (t < QUIZ.timeThresholds.months ? 'months' : 'long');
             var notes = [];
             if (ownsService && licence === 'none') notes.push(QUIZ.regulatoryNotes.unlicensed);
             if (ownsService && licence === 'applying') notes.push(QUIZ.regulatoryNotes.applying);
             var order2 = ['custody', 'trading', 'staking', 'collateral', 'security_tokens', 'tokenized_deposits', 'payments'];
+
+            // Por qué: las respuestas que más empujan al modelo ganador
+            var reasons = [], reasonText = '';
+            if (forced) reasonText = QU.overrideWhy;
+            else if (model === 'hybrid') reasonText = QU.hybridWhy.replace('{a}', tot.self).replace('{b}', tot.delegated);
+            else reasons = contrib.filter(function (c) { return (c.s[model] || 0) > 0; })
+                .sort(function (a, b) { return b.s[model] - a.s[model]; }).slice(0, 4)
+                .map(function (c) { return { k: c.q.cfg.charAt(0).toUpperCase() + c.q.cfg.slice(1), v: c.o.label, p: c.s[model] }; });
+
+            // Despliegue: el elegido o uno propuesto según el modelo y el perfil
+            var depChosen = !!dep && dep !== 'unsure', depId = depChosen ? dep : QUIZ.deploymentDefaults[model];
+            if (!depChosen && ownsService && ent === 'bank' && vol === 'high') depId = 'onprem';
+            var DN = QUIZ.deploymentNotes, depNotes = [];
+            if (model === 'delegated' && depId === 'onprem') depNotes.push(DN.delegated_onprem);
+            if (model === 'noncustodial' && depId === 'onprem') depNotes.push(DN.noncustodial_onprem);
+            if (model === 'self' && depId === 'saas') depNotes.push(DN.self_saas);
+            if (ownsService && ops === 'none') depNotes.push(DN.ops_none_self);
+            if (ownsService && ent === 'bank' && vol === 'high' && !depChosen) depNotes.push(DN.bank_high);
+
+            var W = QUIZ.wallets, RC = QUIZ.raci;
             return {
-                model: model, m: QUIZ.models[model], timeline: QUIZ.timelines[tl], notes: notes,
+                model: model, m: QUIZ.models[model], timeline: QUIZ.timelines[tl], notes: notes, tot: tot,
+                reasons: reasons, reasonText: reasonText,
+                dep: QUIZ.deployments[depId], depChosen: depChosen, depNotes: depNotes,
+                entityNote: ent && QUIZ.entityNotes ? QUIZ.entityNotes[ent] : '',
+                walletUses: ['custody', 'trading', 'staking', 'collateral', 'payments'].filter(function (k) { return flags[k] && W.byUse[k]; }).map(function (k) { return W.byUse[k]; }),
+                raci: RC.rows.map(function (row) { var w = RC.models[model][row.id]; return { label: row.label, k: w, who: RC.who[w] }; }),
+                roadmap: QUIZ.roadmap[model],
+                refs: QUIZ.refs.filter(function (x) { return !x.flag || flags[x.flag]; }),
+                profile: Q.map(function (q) { return { k: q.cfg, v: (st.ans[q.id] || []).map(function (id) { return optOf(q, id).label; }).join(', ') }; }),
                 watch: order2.filter(function (k) { return flags[k] && QUIZ.watchouts[k]; }).map(function (k) { return QUIZ.watchouts[k]; })
             };
         }
@@ -570,20 +602,56 @@
         function list(items) {
             return '<ul>' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
         }
+        function secTitle(t) { return '<h4 class="res-h">' + esc(t) + '</h4>'; }
 
         function viewResult() {
-            var r = st.result = compute(), m = r.m;
+            var r = st.result = compute(), m = r.m, MS = QU.modelShort;
             st.i = N;
+            var max = Math.max(r.tot.self, r.tot.delegated, r.tot.noncustodial, 1);
+            var bars = ['self', 'delegated', 'noncustodial'].map(function (k) {
+                var on = r.model === k || (r.model === 'hybrid' && k !== 'noncustodial');
+                return '<li class="' + (on ? 'is-on' : '') + '"><span>' + esc(MS[k]) + '</span><i><b style="width:' + Math.round(r.tot[k] / max * 100) + '%"></b></i><em class="mono">' + r.tot[k] + '</em></li>';
+            }).join('');
+            var why = r.reasonText ? '<p>' + esc(r.reasonText) + '</p>' :
+                '<ul class="res-why">' + r.reasons.map(function (x) { return '<li><b class="mono">+' + x.p + '</b><span>' + esc(x.k) + ': ' + esc(x.v) + '</span></li>'; }).join('') + '</ul>';
             paint('<p class="qz-tool mono">' + esc(QU.resKicker) + '</p>' +
                 '<h3 class="res-name disp" id="resName" tabindex="-1">' + emph(m.title) + '</h3><p class="res-sum">' + esc(m.summary) + '</p>' +
                 '<div class="res3">' +
                 '<div class="res-box"><h4>' + esc(QU.keys) + '</h4><p class="big">' + esc(m.tech.name) + '</p><p>' + esc(m.tech.why) + '</p></div>' +
-                '<div class="res-box"><h4>' + esc(QU.timeline) + '</h4><p class="big">' + esc(r.timeline) + '</p></div>' +
-                '<div class="res-box"><h4>' + esc(QU.regulatory) + '</h4><p>' + esc(m.regShort) + '</p>' + r.notes.map(function (n) { return '<p>' + esc(n) + '</p>'; }).join('') + '</div></div>' +
-                '<details class="res-det"><summary>' + esc(QU.detail) + '</summary><p>' + esc(m.regulatory) + '</p></details>' +
-                '<div class="res-box wide"><h4>' + esc(QU.watch) + '</h4><ul class="res-watch">' + r.watch.map(function (w) {
+                '<div class="res-box"><h4>' + esc(QU.deployment) + '</h4><p class="big">' + esc(r.dep.short) + '</p><p>' + esc(r.depChosen ? QU.depChosen : QU.depSuggested) + '</p></div>' +
+                '<div class="res-box"><h4>' + esc(QU.timeline) + '</h4><p class="big">' + esc(r.timeline) + '</p></div></div>' +
+
+                '<div class="res-box wide res-whybox"><h4>' + esc(QU.why_model) + '</h4><div class="res-why-grid"><ul class="res-bars" aria-label="' + esc(QU.scores) + '">' + bars + '</ul>' + why + '</div></div>' +
+
+                secTitle(QU.deployment) +
+                '<div class="res-box wide"><p class="big">' + esc(r.dep.name) + '</p><p>' + esc(r.dep.summary) + '</p>' +
+                '<div class="res-pcs in"><div class="res-pc pros">' + list(r.dep.pros) + '</div><div class="res-pc cons">' + list(r.dep.cons) + '</div></div>' +
+                r.depNotes.map(function (n) { return '<p class="res-note">' + esc(n) + '</p>'; }).join('') + '</div>' +
+
+                secTitle(QU.wallets) +
+                '<p class="res-lede">' + esc(QUIZ.wallets.intro) + '</p><div class="res-tiers">' + QUIZ.wallets.tiers.map(function (tr) {
+                    return '<div class="res-box tier-' + tr.id + '"><h4>' + esc(tr.name) + '</h4><p>' + esc(tr.text) + '</p></div>';
+                }).join('') + '</div>' + (r.walletUses.length ? '<ul class="res-uses">' + r.walletUses.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul>' : '') +
+
+                secTitle(QU.raci) +
+                '<div class="res-raci" role="table">' + r.raci.map(function (x) {
+                    return '<div role="row"><span role="cell">' + esc(x.label) + '</span><span role="cell" class="who who-' + x.k + '">' + esc(x.who) + '</span></div>';
+                }).join('') + '</div><p class="res-small">' + esc(QU.raciNote) + '</p>' +
+
+                secTitle(QU.regulatory) +
+                '<div class="res-box wide"><p>' + esc(m.regulatory) + '</p>' + (r.entityNote ? '<p>' + esc(r.entityNote) + '</p>' : '') +
+                r.notes.map(function (n) { return '<p>' + esc(n) + '</p>'; }).join('') + '</div>' +
+
+                (r.watch.length ? '<div class="res-box wide"><h4>' + esc(QU.watch) + '</h4><ul class="res-watch">' + r.watch.map(function (w) {
                     return '<li>' + icon('check', 'qz-ci') + '<span><b>' + esc(w.title) + '</b>' + esc(w.text) + '</span></li>';
-                }).join('') + '</ul></div>' +
+                }).join('') + '</ul></div>' : '') +
+
+                secTitle(QU.roadmap) +
+                '<ol class="res-road">' + r.roadmap.map(function (p) { return '<li><b>' + esc(p.name) + '</b><span>' + esc(p.text) + '</span></li>'; }).join('') + '</ol>' +
+
+                '<details class="res-det"><summary>' + esc(QU.checklist) + '</summary>' + list(QUIZ.checklist) + '</details>' +
+                '<details class="res-det"><summary>' + esc(QU.refs) + '</summary><ul>' + r.refs.map(function (x) { return '<li><b>' + esc(x.name) + '.</b> ' + esc(x.text) + '</li>'; }).join('') + '</ul></details>' +
+
                 '<div class="res-pcs"><div class="res-box res-pc pros"><h4>' + esc(QU.pros) + '</h4>' + list(m.pros) + '</div>' +
                 '<div class="res-box res-pc cons"><h4>' + esc(QU.cons) + '</h4>' + list(m.cons) + '</div></div>' +
                 '<div class="res-actions"><a class="btn btn-primary" href="' + esc(quiz.getAttribute('data-contact') || '#') + '">' + esc(QU.talkBtn) + '</a>' +
@@ -657,59 +725,261 @@
                 var r = st.result, m = r.m, jsPDF = window.jspdf.jsPDF;
                 var doc = new jsPDF({ unit: 'pt', format: 'a4' });
                 var W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
-                var ML = 54, MW = W - ML * 2, y = 60;
+                var ML = 50, MW = W - ML * 2, TOP = 56, BOTTOM = H - 64, y = TOP, secN = 0;
+                var C = {
+                    ink: [11, 18, 32], body: [58, 66, 84], muted: [104, 112, 130], line: [221, 226, 233], soft: [245, 247, 250],
+                    accent: [61, 73, 201], accentSoft: [236, 238, 255], navy: [10, 14, 23], lilac: [154, 165, 255], white: [255, 255, 255],
+                    good: [31, 122, 85], goodSoft: [227, 245, 236], bad: [176, 72, 40], badSoft: [251, 236, 230], amberSoft: [253, 244, 225]
+                };
 
-                function need(h) { if (y + h > H - 64) { doc.addPage(); y = 60; } }
-                function para(text, size, style, color, gap) {
-                    doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, color || [60, 68, 84]);
-                    var lines = doc.splitTextToSize(pdfText(text), MW), lh = size * 1.42;
-                    lines.forEach(function (ln) { need(lh); doc.text(ln, ML, y); y += lh; });
-                    y += gap == null ? 8 : gap;
+                /* -- utilidades de maquetación (y = borde superior de lo que se dibuja) -- */
+                function font(size, style, color) {
+                    doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, color || C.body);
                 }
-                function head(text) { need(40); y += 8; para(text.toUpperCase(), 8.5, 'bold', [110, 118, 134], 4); }
-                function bullets(items, sign) {
+                function lines(text, w, size, style) { font(size, style); return doc.splitTextToSize(pdfText(text), w); }
+                function lh(size) { return size * 1.38; }
+                function blockH(text, w, size, style) { return lines(text, w, size, style).length * lh(size); }
+                function draw(text, x, yy, w, size, style, color) {
+                    var ls = lines(text, w, size, style); font(size, style, color);
+                    ls.forEach(function (ln, i) { doc.text(ln, x, yy + i * lh(size), { baseline: 'top' }); });
+                    return ls.length * lh(size);
+                }
+                function fill(c) { doc.setFillColor.apply(doc, c); }
+                function stroke(c) { doc.setDrawColor.apply(doc, c); }
+                function box(x, yy, w, h, bg, border, rad) {
+                    if (bg) fill(bg); if (border) { stroke(border); doc.setLineWidth(0.8); }
+                    doc.roundedRect(x, yy, w, h, rad == null ? 8 : rad, rad == null ? 8 : rad, bg && border ? 'FD' : (bg ? 'F' : 'S'));
+                }
+                function newPage() { doc.addPage(); y = TOP; }
+                function need(h) { if (y + h > BOTTOM) newPage(); }
+                function para(text, size, style, color, gap) { var h = blockH(text, MW, size || 10.5, style); need(h); y += draw(text, ML, y, MW, size || 10.5, style, color); y += gap == null ? 8 : gap; }
+                function section(title, minNext) {
+                    secN++; need(56 + (minNext || 60)); y += 14;
+                    fill(C.accent); doc.circle(ML + 9, y + 9, 9, 'F');
+                    font(9, 'bold', C.white); doc.text(String(secN), ML + 9, y + 9, { align: 'center', baseline: 'middle' });
+                    draw(title, ML + 26, y + 1, MW - 26, 14.5, 'bold', C.ink);
+                    y += 26; stroke(C.line); doc.setLineWidth(0.8); doc.line(ML, y, ML + MW, y); y += 12;
+                }
+                function smallLabel(t, x, yy, color) { font(7.5, 'bold', color || C.muted); doc.text(pdfText(t).toUpperCase(), x, yy, { baseline: 'top', charSpace: 0.6 }); }
+                // Lista con viñeta; devuelve la altura (dry = solo medir)
+                function bulletList(items, x, yy, w, mark, color, dry) {
+                    var h = 0;
                     items.forEach(function (it) {
-                        doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5);
-                        var lines = doc.splitTextToSize(pdfText(it), MW - 16), lh = 14.5;
-                        need(lh * lines.length);
-                        doc.setTextColor(60, 68, 84); doc.text(sign, ML, y);
-                        lines.forEach(function (ln) { doc.text(ln, ML + 16, y); y += lh; });
-                        y += 3;
+                        var bh = blockH(it, w - 14, 9.5);
+                        if (!dry) { font(9.5, 'bold', color || C.accent); doc.text(mark, x, yy + h, { baseline: 'top' }); draw(it, x + 14, yy + h, w - 14, 9.5, 'normal', C.body); }
+                        h += bh + 5;
                     });
-                    y += 4;
+                    return h;
+                }
+                // Dos columnas con caja: devuelve nada, avanza y
+                function twoCols(a, b) {
+                    var gap = 14, cw = (MW - gap) / 2, pad = 14;
+                    var ha = 30 + bulletList(a.items, 0, 0, cw - pad * 2, a.mark, a.color, true);
+                    var hb = 30 + bulletList(b.items, 0, 0, cw - pad * 2, b.mark, b.color, true);
+                    var h = Math.max(ha, hb) + 6; need(h);
+                    [a, b].forEach(function (c, i) {
+                        var x = ML + i * (cw + gap);
+                        box(x, y, cw, h, c.bg, null, 8);
+                        smallLabel(c.title, x + pad, y + 12, c.color);
+                        bulletList(c.items, x + pad, y + 28, cw - pad * 2, c.mark, c.color);
+                    });
+                    y += h + 12;
                 }
 
-                doc.setFillColor(79, 91, 213); doc.rect(0, 0, W, 6, 'F');
-                para(QU.pdfTitle, 9, 'bold', [110, 118, 134], 2);
-                para(QU.pdfDate.replace('{d}', new Date().toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' })), 9, 'normal', [110, 118, 134], 18);
-                para(QU.resKicker.toUpperCase(), 8.5, 'bold', [110, 118, 134], 4);
-                para(m.name, 22, 'bold', [11, 18, 32], 8);
-                para(m.summary, 11.5, 'normal', [60, 68, 84], 6);
-                head(QU.keys); para(m.tech.name, 12, 'bold', [11, 18, 32], 3); para(m.tech.why, 10.5);
-                head(QU.timeline); para(r.timeline, 12, 'bold', [11, 18, 32]);
-                head(QU.regulatory); para(m.regulatory, 10.5); r.notes.forEach(function (n) { para(n, 10.5); });
-                head(QU.watch);
-                r.watch.forEach(function (w) { para(w.title, 10.5, 'bold', [11, 18, 32], 1); para(w.text, 10.5, 'normal', null, 6); });
-                head(QU.pros); bullets(m.pros, '+');
-                head(QU.cons); bullets(m.cons, '-');
-                head(QU.answers);
-                Q.forEach(function (q) {
-                    para(q.title, 9.5, 'bold', [110, 118, 134], 1);
-                    para((st.ans[q.id] || []).map(function (id) { return optOf(q, id).label; }).join(', '), 10.5, 'normal', null, 5);
-                });
-                y += 6; para(QU.disclaimer, 9.5, 'bold', [11, 18, 32], 0);
+                var dateStr = new Date().toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' });
 
+                /* ---------- Portada ---------- */
+                fill(C.navy); doc.rect(0, 0, W, 168, 'F');
+                fill(C.accent); doc.rect(0, 168, W, 3, 'F');
+                smallLabel(QU.pdfKicker, ML, 44, C.lilac);
+                draw(QU.pdfTitle, ML, 62, MW, 22, 'bold', C.white);
+                font(9.5, 'normal', [185, 194, 211]);
+                doc.text(pdfText(QU.pdfDate.replace('{d}', dateStr)), ML, 128, { baseline: 'top' });
+                doc.text('alexgilabert.xyz', W - ML, 128, { baseline: 'top', align: 'right' });
+                y = 196;
+
+                // Recomendación
+                var pad = 20, recoH = 26 + blockH(m.name, MW - pad * 2, 19, 'bold') + 8 + blockH(m.summary, MW - pad * 2, 11) + 18;
+                box(ML, y, MW, recoH, C.accentSoft, null, 10);
+                fill(C.accent); doc.rect(ML, y + 14, 3, recoH - 28, 'F');
+                smallLabel(QU.pdfReco, ML + pad, y + 16, C.accent);
+                var yy = y + 30;
+                yy += draw(m.name, ML + pad, yy, MW - pad * 2, 19, 'bold', C.ink) + 6;
+                draw(m.summary, ML + pad, yy, MW - pad * 2, 11, 'normal', C.body);
+                y += recoH + 14;
+
+                // Tres cifras clave
+                var kp = [[QU.keys, m.tech.name], [QU.deployment, r.dep.name], [QU.timeline, r.timeline]];
+                var kw = (MW - 20) / 3, kh = 0;
+                var labH = 0;
+                kp.forEach(function (k) { labH = Math.max(labH, blockH(k[0].toUpperCase(), kw - 24, 7.5, 'bold')); });
+                kp.forEach(function (k) { kh = Math.max(kh, labH + 20 + blockH(k[1], kw - 24, 10.5, 'bold')); });
+                kp.forEach(function (k, i) {
+                    var x = ML + i * (kw + 10);
+                    box(x, y, kw, kh + 10, C.white, C.line, 8);
+                    draw(k[0].toUpperCase(), x + 12, y + 12, kw - 24, 7.5, 'bold', C.muted);
+                    draw(k[1], x + 12, y + labH + 18, kw - 24, 10.5, 'bold', C.ink);
+                });
+                y += kh + 26;
+
+                // Por qué este modelo: barras y razones
+                smallLabel(QU.why_model, ML, y); y += 16;
+                var max = Math.max(r.tot.self, r.tot.delegated, r.tot.noncustodial, 1), bw = 150;
+                ['self', 'delegated', 'noncustodial'].forEach(function (k) {
+                    var on = r.model === k || (r.model === 'hybrid' && k !== 'noncustodial');
+                    font(9.5, on ? 'bold' : 'normal', on ? C.ink : C.muted); doc.text(pdfText(QU.modelShort[k]), ML, y, { baseline: 'top' });
+                    fill(C.soft); doc.roundedRect(ML + 92, y + 1, bw, 9, 4.5, 4.5, 'F');
+                    var fw = Math.max(r.tot[k] / max * bw, 4); fill(on ? C.accent : [190, 197, 210]); doc.roundedRect(ML + 92, y + 1, fw, 9, 4.5, 4.5, 'F');
+                    font(9, 'bold', on ? C.ink : C.muted); doc.text(String(r.tot[k]), ML + 92 + bw + 8, y, { baseline: 'top' });
+                    y += 17;
+                });
+                var rx = ML + 290, rw = MW - 290, ry = y - 51;
+                if (r.reasonText) draw(r.reasonText, rx, ry, rw, 9.5, 'normal', C.body);
+                else r.reasons.forEach(function (x) {
+                    font(9, 'bold', C.good); doc.text('+' + x.p, rx, ry, { baseline: 'top' });
+                    ry += draw(x.k + ': ' + x.v, rx + 22, ry, rw - 22, 9.5, 'normal', C.body) + 4;
+                });
+                y = Math.max(y, ry) + 18;
+
+                // Perfil
+                smallLabel(QU.profile, ML, y); y += 14;
+                var pw = (MW - 16) / 2;
+                for (var i = 0; i < r.profile.length; i += 2) {
+                    var row = r.profile.slice(i, i + 2), rh = 0;
+                    row.forEach(function (p) { rh = Math.max(rh, 13 + blockH(p.v, pw - 12, 9.5, 'bold')); });
+                    need(rh + 6);
+                    row.forEach(function (p, j) {
+                        var x = ML + j * (pw + 16);
+                        stroke(C.line); doc.setLineWidth(0.6); doc.line(x, y, x + pw, y);
+                        font(8, 'normal', C.muted); doc.text(pdfText(p.k), x, y + 5, { baseline: 'top' });
+                        draw(p.v, x, y + 16, pw - 12, 9.5, 'bold', C.ink);
+                    });
+                    y += rh + 10;
+                }
+
+                /* ---------- Secciones ---------- */
+                newPage();
+                section(QU.deployment);
+                para(r.dep.name, 13, 'bold', C.ink, 2);
+                para(r.depChosen ? QU.depChosen : QU.depSuggested, 9, 'normal', C.muted, 6);
+                para(r.dep.summary, 10.5);
+                twoCols({ title: QU.pros, items: r.dep.pros, mark: '+', color: C.good, bg: C.goodSoft },
+                    { title: QU.cons, items: r.dep.cons, mark: '-', color: C.bad, bg: C.badSoft });
+                r.depNotes.forEach(function (n) {
+                    var h = blockH(n, MW - 28, 9.5) + 18; need(h);
+                    box(ML, y, MW, h, C.amberSoft, null, 8); draw(n, ML + 14, y + 9, MW - 28, 9.5, 'normal', C.body); y += h + 8;
+                });
+
+                section(QU.keys);
+                para(m.tech.name, 12, 'bold', C.ink, 4);
+                para(m.tech.why, 10.5);
+
+                section(QU.wallets, 120);
+                para(QUIZ.wallets.intro, 10.5, 'normal', null, 10);
+                var tw = (MW - 20) / 3, th = 0, tcol = [[47, 99, 179], [196, 138, 31], [196, 84, 60]];
+                QUIZ.wallets.tiers.forEach(function (t) { th = Math.max(th, 34 + blockH(t.text, tw - 24, 9.5)); });
+                need(th);
+                QUIZ.wallets.tiers.forEach(function (t, i) {
+                    var x = ML + i * (tw + 10);
+                    box(x, y, tw, th, C.soft, null, 8);
+                    fill(tcol[i]); doc.rect(x, y, tw, 3, 'F');
+                    draw(t.name, x + 12, y + 12, tw - 24, 11, 'bold', C.ink);
+                    draw(t.text, x + 12, y + 30, tw - 24, 9.5, 'normal', C.body);
+                });
+                y += th + 12;
+                if (r.walletUses.length) { var uh = bulletList(r.walletUses, ML, 0, MW, '>', C.accent, true); need(uh); y += bulletList(r.walletUses, ML, y, MW, '>', C.accent) + 4; }
+
+                section(QU.raci, 140);
+                var c1 = MW * 0.62, rowH = 24;
+                need(rowH * (r.raci.length + 1));
+                fill(C.navy); doc.roundedRect(ML, y, MW, rowH, 6, 6, 'F'); doc.rect(ML, y + rowH - 6, MW, 6, 'F');
+                font(8.5, 'bold', C.white);
+                doc.text(pdfText(QU.raci), ML + 12, y + rowH / 2, { baseline: 'middle' });
+                doc.text(pdfText(QU.raciCol), ML + c1 + 12, y + rowH / 2, { baseline: 'middle' });
+                y += rowH;
+                var WHO = { you: [C.accentSoft, C.accent], provider: [C.goodSoft, C.good], shared: [C.amberSoft, [150, 100, 10]], client: [C.badSoft, C.bad] };
+                r.raci.forEach(function (x, i) {
+                    if (i % 2) { fill(C.soft); doc.rect(ML, y, MW, rowH, 'F'); }
+                    font(9.5, 'normal', C.ink); doc.text(pdfText(x.label), ML + 12, y + rowH / 2, { baseline: 'middle' });
+                    var tw2 = doc.getTextWidth(pdfText(x.who)) + 18, c = WHO[x.k] || WHO.you;
+                    font(8.5, 'bold', c[1]); tw2 = doc.getTextWidth(pdfText(x.who)) + 18;
+                    fill(c[0]); doc.roundedRect(ML + c1 + 10, y + 5, tw2, rowH - 10, 7, 7, 'F');
+                    doc.text(pdfText(x.who), ML + c1 + 19, y + rowH / 2, { baseline: 'middle' });
+                    y += rowH;
+                });
+                stroke(C.line); doc.setLineWidth(0.6); doc.line(ML, y, ML + MW, y); y += 8;
+                para(QU.raciNote, 8.5, 'normal', C.muted, 4);
+
+                section(QU.regulatory);
+                para(m.regulatory, 10.5);
+                if (r.entityNote) para(r.entityNote, 10.5);
+                r.notes.forEach(function (n) { para(n, 10.5); });
+                y += 4; smallLabel(QU.refs, ML, y); y += 14;
+                r.refs.forEach(function (x) {
+                    var h = blockH(x.name, MW, 9.5, 'bold') + blockH(x.text, MW, 9.5) + 6; need(h);
+                    y += draw(x.name, ML, y, MW, 9.5, 'bold', C.ink); y += draw(x.text, ML, y, MW, 9.5, 'normal', C.body) + 6;
+                });
+
+                if (r.watch.length) {
+                    section(QU.watch);
+                    r.watch.forEach(function (w) {
+                        var h = blockH(w.title, MW - 30, 10.5, 'bold') + blockH(w.text, MW - 30, 9.5) + 20; need(h);
+                        box(ML, y, MW, h, C.soft, null, 8); fill(C.accent); doc.rect(ML, y + 10, 3, h - 20, 'F');
+                        var hh = draw(w.title, ML + 16, y + 9, MW - 30, 10.5, 'bold', C.ink);
+                        draw(w.text, ML + 16, y + 11 + hh, MW - 30, 9.5, 'normal', C.body);
+                        y += h + 8;
+                    });
+                }
+
+                section(QU.roadmap, 120);
+                para(QU.timeline + ': ' + r.timeline, 10.5, 'bold', C.ink, 10);
+                r.roadmap.forEach(function (p, i) {
+                    var h = blockH(p.name, MW - 40, 10.5, 'bold') + blockH(p.text, MW - 40, 9.5) + 16; need(h);
+                    if (i < r.roadmap.length - 1) { stroke(C.line); doc.setLineWidth(1.2); doc.line(ML + 11, y + 22, ML + 11, y + h + 2); }
+                    fill(C.accent); doc.circle(ML + 11, y + 10, 10, 'F');
+                    font(9, 'bold', C.white); doc.text(String(i + 1), ML + 11, y + 10, { align: 'center', baseline: 'middle' });
+                    var hh = draw(p.name, ML + 34, y + 3, MW - 40, 10.5, 'bold', C.ink);
+                    draw(p.text, ML + 34, y + 5 + hh, MW - 40, 9.5, 'normal', C.body);
+                    y += h;
+                });
+
+                section(QU.checklist);
+                QUIZ.checklist.forEach(function (c) {
+                    var h = blockH(c, MW - 24, 9.5) + 8; need(h);
+                    stroke(C.muted); doc.setLineWidth(0.8); doc.roundedRect(ML, y + 1, 10, 10, 2, 2, 'S');
+                    draw(c, ML + 22, y, MW - 24, 9.5, 'normal', C.body); y += h;
+                });
+
+                section(QU.riskBen, 150);
+                twoCols({ title: QU.pros, items: m.pros, mark: '+', color: C.good, bg: C.goodSoft },
+                    { title: QU.cons, items: m.cons, mark: '-', color: C.bad, bg: C.badSoft });
+
+                // Llamada a la acción
+                var ctaH = 34 + blockH(QU.pdfCtaText, MW - 48, 10.5) + 40; need(ctaH + 10); y += 6;
+                box(ML, y, MW, ctaH, C.navy, null, 12);
+                draw(QU.pdfCtaTitle, ML + 24, y + 20, MW - 48, 15, 'bold', C.white);
+                var ch = draw(QU.pdfCtaText, ML + 24, y + 44, MW - 48, 10.5, 'normal', [185, 194, 211]);
+                font(10.5, 'bold', C.lilac);
+                doc.textWithLink(pdfText(QU.pdfCtaLink), ML + 24, y + 52 + ch, { url: QU.pdfCtaUrl, baseline: 'top' });
+                y += ctaH + 14;
+                para(QU.pdfBy, 8.5, 'normal', C.muted, 2);
+                para(QU.disclaimer, 8.5, 'bold', C.muted, 0);
+
+                /* ---------- Pie en todas las páginas ---------- */
                 var n = doc.internal.getNumberOfPages();
                 for (var p = 1; p <= n; p++) {
-                    doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(140, 148, 164);
-                    doc.text(pdfText(QU.pdfSite), ML, H - 34);
-                    doc.text(p + ' / ' + n, W - ML, H - 34, { align: 'right' });
+                    doc.setPage(p);
+                    stroke(C.line); doc.setLineWidth(0.6); doc.line(ML, H - 44, W - ML, H - 44);
+                    font(8, 'normal', C.muted);
+                    doc.text(pdfText('Alex Gilabert · ' + QU.pdfSite), ML, H - 34, { baseline: 'top' });
+                    doc.text(p + ' / ' + n, W - ML, H - 34, { baseline: 'top', align: 'right' });
                 }
                 doc.save(QU.pdfFile);
-            }).catch(function () {
-                var e = document.createElement('p');
-                e.className = 'q-err'; e.setAttribute('role', 'alert'); e.textContent = QU.downloadError;
-                btn.parentNode.appendChild(e);
+            }).catch(function (e) {
+                if (window.console) console.error(e);
+                var er = document.createElement('p');
+                er.className = 'q-err'; er.setAttribute('role', 'alert'); er.textContent = QU.downloadError;
+                btn.parentNode.appendChild(er);
             }).then(function () { btn.disabled = false; btn.textContent = label; });
         }
     }

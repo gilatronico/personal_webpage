@@ -24,8 +24,8 @@
       "en": "Start"
     },
     "intro": {
-      "es": "8 preguntas, unos 2 minutos. No se guarda ni se envía nada.",
-      "en": "8 questions, about 2 minutes. Nothing is stored or sent."
+      "es": "10 preguntas, unos 3 minutos. No se guarda ni se envía nada.",
+      "en": "10 questions, about 3 minutes. Nothing is stored or sent."
     },
     "step": {
       "es": "Pregunta {n} de {total}",
@@ -128,12 +128,12 @@
       "en": "alexgilabert.xyz/en/web3"
     },
     "tool": {
-      "es": "Herramienta · 2 min",
-      "en": "Tool · 2 min"
+      "es": "Herramienta · 3 min",
+      "en": "Tool · 3 min"
     },
     "startText": {
-      "es": "Responde 8 preguntas y obtén una recomendación de modelo de custodia, tecnología de claves e implicaciones bajo MiCA.",
-      "en": "Answer 8 questions and get a recommended custody model, key technology and MiCA implications."
+      "es": "Responde 10 preguntas y obtén un modelo de custodia, la arquitectura de claves y de despliegue, el reparto de responsabilidades, una hoja de ruta y las implicaciones bajo MiCA y DORA.",
+      "en": "Answer 10 questions and get a custody model, key and deployment architecture, a split of responsibilities, a roadmap and the MiCA and DORA implications."
     },
     "startCards": [
       {
@@ -146,15 +146,15 @@
       {
         "icon": "key",
         "title": {
-          "es": "Tecnología de claves",
-          "en": "Key technology"
+          "es": "Arquitectura y despliegue",
+          "en": "Architecture and deployment"
         }
       },
       {
         "icon": "scale",
         "title": {
-          "es": "Implicaciones regulatorias",
-          "en": "Regulatory implications"
+          "es": "Regulación y hoja de ruta",
+          "en": "Regulation and roadmap"
         }
       }
     ],
@@ -223,6 +223,112 @@
     "startGets": {
       "es": "Qué obtendrás",
       "en": "What you'll get"
+    },
+    "why_model": {
+      "es": "Por qué este modelo",
+      "en": "Why this model"
+    },
+    "scores": {
+      "es": "Peso de tus respuestas",
+      "en": "Weight of your answers"
+    },
+    "modelShort": {
+      "self": {
+        "es": "Propia",
+        "en": "Self-hosted"
+      },
+      "delegated": {
+        "es": "Delegada",
+        "en": "Delegated"
+      },
+      "noncustodial": {
+        "es": "Non-custodial",
+        "en": "Non-custodial"
+      }
+    },
+    "hybridWhy": {
+      "es": "Tus respuestas reparten el peso entre custodia propia ({a} puntos) y delegada ({b} puntos): lo razonable es combinar ambas.",
+      "en": "Your answers split the weight between self-hosted ({a} points) and delegated custody ({b} points): combining both makes sense."
+    },
+    "overrideWhy": {
+      "es": "Si el cliente final controla las claves, el modelo es non-custodial por definición.",
+      "en": "If the end client controls the keys, the model is non-custodial by definition."
+    },
+    "deployment": {
+      "es": "Despliegue recomendado",
+      "en": "Recommended deployment"
+    },
+    "depChosen": {
+      "es": "Elegido por ti",
+      "en": "Your choice"
+    },
+    "depSuggested": {
+      "es": "Propuesto para tu caso",
+      "en": "Suggested for your case"
+    },
+    "wallets": {
+      "es": "Arquitectura de wallets",
+      "en": "Wallet architecture"
+    },
+    "raci": {
+      "es": "Quién hace qué",
+      "en": "Who does what"
+    },
+    "raciCol": {
+      "es": "Responsable",
+      "en": "Responsible"
+    },
+    "raciNote": {
+      "es": "Reparto orientativo: el definitivo lo fija el contrato con cada proveedor.",
+      "en": "Indicative split: the final one is set by the contract with each provider."
+    },
+    "roadmap": {
+      "es": "Hoja de ruta",
+      "en": "Roadmap"
+    },
+    "checklist": {
+      "es": "Preguntas para tus proveedores",
+      "en": "Questions for your providers"
+    },
+    "refs": {
+      "es": "Normativa de referencia",
+      "en": "Reference regulation"
+    },
+    "profile": {
+      "es": "Tu perfil",
+      "en": "Your profile"
+    },
+    "riskBen": {
+      "es": "Ventajas y riesgos del modelo",
+      "en": "Model benefits and risks"
+    },
+    "pdfKicker": {
+      "es": "Web3 Lab · Custodia institucional",
+      "en": "Web3 Lab · Institutional custody"
+    },
+    "pdfReco": {
+      "es": "Recomendación",
+      "en": "Recommendation"
+    },
+    "pdfCtaTitle": {
+      "es": "¿Lo aterrizamos en tu caso?",
+      "en": "Shall we apply it to your case?"
+    },
+    "pdfCtaText": {
+      "es": "En 30 minutos revisamos tus respuestas, el modelo y los siguientes pasos con tu equipo.",
+      "en": "In 30 minutes we review your answers, the model and the next steps with your team."
+    },
+    "pdfCtaLink": {
+      "es": "alexgilabert.xyz/#contacto",
+      "en": "alexgilabert.xyz/en/#contacto"
+    },
+    "pdfCtaUrl": {
+      "es": "https://alexgilabert.xyz/#contacto",
+      "en": "https://alexgilabert.xyz/en/#contacto"
+    },
+    "pdfBy": {
+      "es": "Elaborado con la herramienta de Alex Gilabert, Senior Product Manager de custodia de activos digitales.",
+      "en": "Prepared with the tool by Alex Gilabert, Senior Product Manager for digital asset custody."
     }
   },
   "timelines": {
@@ -822,6 +928,182 @@
       }
     },
     {
+      "id": "deployment",
+      "type": "single",
+      "cfg": {
+        "es": "despliegue",
+        "en": "deployment"
+      },
+      "title": {
+        "es": "¿Dónde debería correr la infraestructura de claves?",
+        "en": "Where should the key infrastructure run?"
+      },
+      "why": {
+        "es": "Define quién opera el hardware y el software que firma, cómo se audita y cuánto control tienes sobre la seguridad física y lógica de las claves.",
+        "en": "It defines who runs the hardware and software that sign, how it is audited and how much control you have over the physical and logical security of the keys."
+      },
+      "options": [
+        {
+          "id": "onprem",
+          "label": {
+            "es": "On-premise",
+            "en": "On-premise"
+          },
+          "score": {
+            "self": 2
+          },
+          "timeAdd": 1,
+          "flag": "dep_onprem",
+          "icon": "server",
+          "short": {
+            "es": "on-premise",
+            "en": "on-premise"
+          },
+          "desc": {
+            "es": "HSM certificados en tu propio centro de datos",
+            "en": "Certified HSMs in your own data centre"
+          }
+        },
+        {
+          "id": "cloud",
+          "label": {
+            "es": "Nube (cloud HSM o enclaves)",
+            "en": "Cloud (cloud HSM or enclaves)"
+          },
+          "score": {
+            "self": 1,
+            "delegated": 1
+          },
+          "timeAdd": 0.5,
+          "flag": "dep_cloud",
+          "icon": "cloud",
+          "short": {
+            "es": "nube",
+            "en": "cloud"
+          },
+          "desc": {
+            "es": "HSM dedicados o enclaves seguros en tu cuenta de nube",
+            "en": "Dedicated HSMs or secure enclaves in your cloud account"
+          }
+        },
+        {
+          "id": "saas",
+          "label": {
+            "es": "SaaS del proveedor",
+            "en": "Provider SaaS"
+          },
+          "score": {
+            "delegated": 2,
+            "noncustodial": 1
+          },
+          "flag": "dep_saas",
+          "icon": "layers",
+          "short": {
+            "es": "SaaS",
+            "en": "SaaS"
+          },
+          "desc": {
+            "es": "Plataforma operada por el proveedor y consumida por API",
+            "en": "Platform run by the provider and consumed via API"
+          }
+        },
+        {
+          "id": "unsure",
+          "label": {
+            "es": "Aún no lo sé",
+            "en": "Not sure yet"
+          },
+          "score": {},
+          "icon": "target",
+          "short": {
+            "es": "por definir",
+            "en": "to be defined"
+          },
+          "desc": {
+            "es": "Que la recomendación lo proponga",
+            "en": "Let the recommendation suggest it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ops",
+      "type": "single",
+      "cfg": {
+        "es": "operaciones",
+        "en": "operations"
+      },
+      "title": {
+        "es": "¿Qué capacidad interna tienes para operar la seguridad?",
+        "en": "What in-house capacity do you have to run security?"
+      },
+      "why": {
+        "es": "Custodiar exige guardias 24/7, ceremonias y rotación de claves, respuesta a incidentes y auditorías. Sin ese equipo, el riesgo operativo se dispara.",
+        "en": "Custody requires 24/7 on-call, key ceremonies and rotation, incident response and audits. Without that team, operational risk soars."
+      },
+      "options": [
+        {
+          "id": "full",
+          "label": {
+            "es": "Equipo propio 24/7",
+            "en": "In-house 24/7 team"
+          },
+          "score": {
+            "self": 3
+          },
+          "icon": "shield",
+          "short": {
+            "es": "equipo 24/7",
+            "en": "24/7 team"
+          },
+          "desc": {
+            "es": "Seguridad, operaciones y gestión de claves con turnos y procedimientos",
+            "en": "Security, operations and key management with shifts and procedures"
+          }
+        },
+        {
+          "id": "partial",
+          "label": {
+            "es": "Parcial",
+            "en": "Partial"
+          },
+          "score": {
+            "self": 1,
+            "delegated": 1
+          },
+          "icon": "users",
+          "short": {
+            "es": "parcial",
+            "en": "partial"
+          },
+          "desc": {
+            "es": "Seguridad TI, pero sin experiencia en claves ni guardias 24/7",
+            "en": "IT security, but no key-management experience or 24/7 on-call"
+          }
+        },
+        {
+          "id": "none",
+          "label": {
+            "es": "Ninguna",
+            "en": "None"
+          },
+          "score": {
+            "delegated": 3,
+            "noncustodial": 1
+          },
+          "icon": "ban",
+          "short": {
+            "es": "sin equipo",
+            "en": "no team"
+          },
+          "desc": {
+            "es": "Lo externalizaríamos por completo",
+            "en": "We would outsource it entirely"
+          }
+        }
+      ]
+    },
+    {
       "id": "volume",
       "type": "single",
       "title": {
@@ -1303,5 +1585,657 @@
         "en": "When transferring crypto-assets you must collect and transmit originator and beneficiary data (Regulation (EU) 2023/1113)."
       }
     }
-  }
+  },
+  "deployments": {
+    "onprem": {
+      "name": {
+        "es": "On-premise: HSM en tu centro de datos",
+        "en": "On-premise: HSMs in your data centre"
+      },
+      "short": {
+        "es": "On-premise",
+        "en": "On-premise"
+      },
+      "summary": {
+        "es": "Compras y operas HSM certificados (FIPS 140-2 o 140-3, nivel 3 o superior) en tus instalaciones, normalmente en dos centros para tener redundancia, con la capa de wallets y el motor de políticas por encima.",
+        "en": "You buy and run certified HSMs (FIPS 140-2 or 140-3, level 3 or higher) on your premises, usually across two sites for redundancy, with the wallet layer and policy engine on top."
+      },
+      "pros": [
+        {
+          "es": "Máximo control físico y lógico de las claves",
+          "en": "Maximum physical and logical control of the keys"
+        },
+        {
+          "es": "Encaja si ya operas HSM para pagos o tarjetas",
+          "en": "Fits if you already run HSMs for payments or cards"
+        },
+        {
+          "es": "Sin dependencia de un proveedor de nube para firmar",
+          "en": "No dependence on a cloud provider for signing"
+        }
+      ],
+      "cons": [
+        {
+          "es": "Inversión inicial alta y plazos de compra e instalación",
+          "en": "High upfront investment and procurement and installation lead times"
+        },
+        {
+          "es": "Exige equipo especializado y ceremonias de claves auditadas",
+          "en": "Requires a specialist team and audited key ceremonies"
+        },
+        {
+          "es": "Escalar a nuevas redes o volúmenes es más lento",
+          "en": "Scaling to new networks or volumes is slower"
+        }
+      ]
+    },
+    "cloud": {
+      "name": {
+        "es": "Nube: HSM dedicados o enclaves seguros",
+        "en": "Cloud: dedicated HSMs or secure enclaves"
+      },
+      "short": {
+        "es": "Nube",
+        "en": "Cloud"
+      },
+      "summary": {
+        "es": "Las claves viven en HSM dedicados o en enclaves seguros (confidential computing) dentro de tu cuenta de nube. Tú controlas las políticas y los accesos; el proveedor de nube opera el hardware.",
+        "en": "Keys live in dedicated HSMs or secure enclaves (confidential computing) inside your cloud account. You control policies and access; the cloud provider runs the hardware."
+      },
+      "pros": [
+        {
+          "es": "Despliegue y escalado más rápidos que on-premise",
+          "en": "Faster to deploy and scale than on-premise"
+        },
+        {
+          "es": "Redundancia entre regiones sin construir centros propios",
+          "en": "Cross-region redundancy without building your own sites"
+        },
+        {
+          "es": "Pago por uso en lugar de compra de hardware",
+          "en": "Pay-as-you-go instead of buying hardware"
+        }
+      ],
+      "cons": [
+        {
+          "es": "El proveedor de nube es un tercero TIC a gestionar bajo DORA",
+          "en": "The cloud provider is an ICT third party to manage under DORA"
+        },
+        {
+          "es": "Exige un diseño muy cuidadoso de identidades y accesos a la cuenta",
+          "en": "Requires very careful design of identities and account access"
+        },
+        {
+          "es": "Revisa dónde residen claves y datos (región UE)",
+          "en": "Check where keys and data reside (EU region)"
+        }
+      ]
+    },
+    "saas": {
+      "name": {
+        "es": "SaaS: plataforma operada por el proveedor",
+        "en": "SaaS: platform run by the provider"
+      },
+      "short": {
+        "es": "SaaS",
+        "en": "SaaS"
+      },
+      "summary": {
+        "es": "Consumes la custodia o la infraestructura de wallets por API. El proveedor opera los HSM o el MPC, la monitorización y los procesos 24/7; tú defines usuarios, políticas de firma y límites.",
+        "en": "You consume custody or wallet infrastructure via API. The provider runs the HSMs or MPC, monitoring and 24/7 processes; you define users, signing policies and limits."
+      },
+      "pros": [
+        {
+          "es": "Salida al mercado en semanas",
+          "en": "Go-to-market in weeks"
+        },
+        {
+          "es": "Certificaciones (SOC 2, ISO 27001) y operación 24/7 ya resueltas",
+          "en": "Certifications (SOC 2, ISO 27001) and 24/7 operations already in place"
+        },
+        {
+          "es": "Nuevas redes y actualizaciones incluidas en el servicio",
+          "en": "New networks and upgrades included in the service"
+        }
+      ],
+      "cons": [
+        {
+          "es": "Menos control sobre la hoja de ruta y la personalización",
+          "en": "Less control over the roadmap and customisation"
+        },
+        {
+          "es": "Dependencia y riesgo de concentración: necesitas plan de salida",
+          "en": "Dependence and concentration risk: you need an exit plan"
+        },
+        {
+          "es": "Coste recurrente que crece con el volumen",
+          "en": "Recurring cost that grows with volume"
+        }
+      ]
+    }
+  },
+  "deploymentDefaults": {
+    "self": "cloud",
+    "delegated": "saas",
+    "noncustodial": "saas",
+    "hybrid": "cloud"
+  },
+  "deploymentNotes": {
+    "delegated_onprem": {
+      "es": "Con custodia delegada el hardware lo opera el custodio: un despliegue en tus instalaciones solo tiene sentido si negocias una instancia dedicada.",
+      "en": "With delegated custody the custodian runs the hardware: deploying on your premises only makes sense if you negotiate a dedicated instance."
+    },
+    "noncustodial_onprem": {
+      "es": "En non-custodial el cliente controla la firma: on-premise solo aplica a la parte de la clave (o a los servicios) que opere tu entidad.",
+      "en": "In non-custodial the client controls signing: on-premise only applies to the key share (or services) your institution runs."
+    },
+    "self_saas": {
+      "es": "Con custodia propia, un SaaS sirve como proveedor de tecnología (MPC o wallets), pero la responsabilidad ante el cliente y el supervisor sigue siendo tuya.",
+      "en": "With self-hosted custody, a SaaS can be your technology provider (MPC or wallets), but responsibility towards the client and the supervisor remains yours."
+    },
+    "ops_none_self": {
+      "es": "Has indicado que no tienes equipo para operar la seguridad: con custodia propia tendrás que crearlo o contratar un servicio gestionado 24/7.",
+      "en": "You said you have no team to run security: with self-hosted custody you will need to build one or contract a 24/7 managed service."
+    },
+    "bank_high": {
+      "es": "Para un banco con volumen alto, on-premise o nube dedicada son las opciones habituales; elige según tu política de nube y tu experiencia con HSM.",
+      "en": "For a bank with high volume, on-premise or dedicated cloud are the usual options; choose based on your cloud policy and HSM experience."
+    }
+  },
+  "wallets": {
+    "intro": {
+      "es": "Separa los saldos en tres capas según cuánto se mueven. Cuanto más caliente la capa, menos saldo y límites más estrictos.",
+      "en": "Split balances into three layers by how often they move. The hotter the layer, the smaller the balance and the stricter the limits."
+    },
+    "tiers": [
+      {
+        "id": "cold",
+        "name": {
+          "es": "Frío",
+          "en": "Cold"
+        },
+        "text": {
+          "es": "Claves fuera de línea o en HSM con firma manual y quórum. La mayor parte de los saldos de clientes que no se mueven a diario.",
+          "en": "Keys offline or in HSMs with manual signing and quorum. Most client balances that do not move daily."
+        }
+      },
+      {
+        "id": "warm",
+        "name": {
+          "es": "Templado",
+          "en": "Warm"
+        },
+        "text": {
+          "es": "Firma en línea con aprobaciones y reglas: listas blancas de direcciones, límites y ventanas horarias. Repone la capa caliente y atiende retiradas grandes.",
+          "en": "Online signing with approvals and rules: address whitelists, limits and time windows. Refills the hot layer and handles large withdrawals."
+        }
+      },
+      {
+        "id": "hot",
+        "name": {
+          "es": "Caliente",
+          "en": "Hot"
+        },
+        "text": {
+          "es": "Firma automática por API dentro de límites estrictos. Solo el saldo de la operativa diaria: trading, pagos y retiradas pequeñas.",
+          "en": "Automatic API signing within strict limits. Only the balance needed for daily operations: trading, payments and small withdrawals."
+        }
+      }
+    ],
+    "byUse": {
+      "custody": {
+        "es": "Custodia: prioriza frío y templado; la capa caliente puede ser mínima o no existir.",
+        "en": "Custody: prioritise cold and warm; the hot layer can be minimal or absent."
+      },
+      "trading": {
+        "es": "Trading: necesitas capa caliente; dimensiona su saldo máximo y la reposición automática desde templado.",
+        "en": "Trading: you need a hot layer; size its maximum balance and automatic refill from warm."
+      },
+      "staking": {
+        "es": "Staking: las claves de validador y de delegación se gestionan aparte de las de custodia, con su propio control de acceso.",
+        "en": "Staking: validator and delegation keys are managed separately from custody keys, with their own access control."
+      },
+      "collateral": {
+        "es": "Colateral: los activos pignorados van a cuentas o wallets segregadas, con firmas que requieren al acreedor o reglas de liberación.",
+        "en": "Collateral: pledged assets go to segregated accounts or wallets, with signatures requiring the lender or release rules."
+      },
+      "payments": {
+        "es": "Pagos: capa caliente con límites por operación y por día, y control de Travel Rule antes de firmar.",
+        "en": "Payments: hot layer with per-transaction and daily limits, and a Travel Rule check before signing."
+      }
+    }
+  },
+  "raci": {
+    "rows": [
+      {
+        "id": "keys",
+        "label": {
+          "es": "Generación y custodia de claves",
+          "en": "Key generation and safekeeping"
+        }
+      },
+      {
+        "id": "policies",
+        "label": {
+          "es": "Políticas de firma y límites",
+          "en": "Signing policies and limits"
+        }
+      },
+      {
+        "id": "kyc",
+        "label": {
+          "es": "KYC/AML de tus clientes",
+          "en": "KYC/AML of your clients"
+        }
+      },
+      {
+        "id": "travel",
+        "label": {
+          "es": "Travel Rule y monitorización",
+          "en": "Travel Rule and monitoring"
+        }
+      },
+      {
+        "id": "recon",
+        "label": {
+          "es": "Conciliación con la blockchain",
+          "en": "Reconciliation with the blockchain"
+        }
+      },
+      {
+        "id": "incident",
+        "label": {
+          "es": "Respuesta a incidentes 24/7",
+          "en": "24/7 incident response"
+        }
+      },
+      {
+        "id": "insurance",
+        "label": {
+          "es": "Seguro de los activos",
+          "en": "Asset insurance"
+        }
+      },
+      {
+        "id": "client",
+        "label": {
+          "es": "Relación y reporting al cliente",
+          "en": "Client relationship and reporting"
+        }
+      }
+    ],
+    "who": {
+      "you": {
+        "es": "Tu entidad",
+        "en": "Your institution"
+      },
+      "provider": {
+        "es": "Proveedor",
+        "en": "Provider"
+      },
+      "shared": {
+        "es": "Compartido",
+        "en": "Shared"
+      },
+      "client": {
+        "es": "Cliente",
+        "en": "Client"
+      }
+    },
+    "models": {
+      "self": {
+        "keys": "you",
+        "policies": "you",
+        "kyc": "you",
+        "travel": "you",
+        "recon": "you",
+        "incident": "you",
+        "insurance": "you",
+        "client": "you"
+      },
+      "delegated": {
+        "keys": "provider",
+        "policies": "shared",
+        "kyc": "you",
+        "travel": "shared",
+        "recon": "shared",
+        "incident": "provider",
+        "insurance": "provider",
+        "client": "you"
+      },
+      "noncustodial": {
+        "keys": "client",
+        "policies": "shared",
+        "kyc": "you",
+        "travel": "you",
+        "recon": "shared",
+        "incident": "shared",
+        "insurance": "client",
+        "client": "you"
+      },
+      "hybrid": {
+        "keys": "shared",
+        "policies": "you",
+        "kyc": "you",
+        "travel": "shared",
+        "recon": "you",
+        "incident": "shared",
+        "insurance": "shared",
+        "client": "you"
+      }
+    }
+  },
+  "roadmap": {
+    "self": [
+      {
+        "name": {
+          "es": "Diseño y autorización",
+          "en": "Design and authorization"
+        },
+        "text": {
+          "es": "Arquitectura objetivo, política de claves y solicitud de autorización CASP o notificación al supervisor.",
+          "en": "Target architecture, key policy and CASP authorization application or notification to the supervisor."
+        }
+      },
+      {
+        "name": {
+          "es": "Selección de tecnología",
+          "en": "Technology selection"
+        },
+        "text": {
+          "es": "HSM o MPC, software de wallets y motor de políticas; prueba de concepto con dos o tres proveedores.",
+          "en": "HSM or MPC, wallet software and policy engine; proof of concept with two or three vendors."
+        }
+      },
+      {
+        "name": {
+          "es": "Construcción e integración",
+          "en": "Build and integration"
+        },
+        "text": {
+          "es": "Wallets por capas, integración con core banking, Travel Rule, monitorización y conciliación diaria.",
+          "en": "Tiered wallets, core banking integration, Travel Rule, monitoring and daily reconciliation."
+        }
+      },
+      {
+        "name": {
+          "es": "Ceremonia y auditoría",
+          "en": "Ceremony and audit"
+        },
+        "text": {
+          "es": "Ceremonia de generación de claves documentada, pruebas de recuperación, pentest y auditoría externa.",
+          "en": "Documented key generation ceremony, recovery tests, pentest and external audit."
+        }
+      },
+      {
+        "name": {
+          "es": "Piloto y lanzamiento",
+          "en": "Pilot and launch"
+        },
+        "text": {
+          "es": "Clientes internos y límites bajos; escalado por fases con métricas de incidentes y conciliación.",
+          "en": "Internal clients and low limits; phased scale-up with incident and reconciliation metrics."
+        }
+      }
+    ],
+    "delegated": [
+      {
+        "name": {
+          "es": "Due diligence del custodio",
+          "en": "Custodian due diligence"
+        },
+        "text": {
+          "es": "Autorización, segregación, certificaciones, seguro, redes soportadas y referencias.",
+          "en": "Authorization, segregation, certifications, insurance, supported networks and references."
+        }
+      },
+      {
+        "name": {
+          "es": "Contrato y DORA",
+          "en": "Contract and DORA"
+        },
+        "text": {
+          "es": "SLA, derecho de auditoría, notificación de incidentes, subcontratación y plan de salida; alta en tu registro de proveedores TIC.",
+          "en": "SLA, audit rights, incident notification, subcontracting and exit plan; entry in your ICT provider register."
+        }
+      },
+      {
+        "name": {
+          "es": "Integración por API",
+          "en": "API integration"
+        },
+        "text": {
+          "es": "Alta de clientes y cuentas, órdenes, conciliación y reporting conectados a tus sistemas.",
+          "en": "Client and account onboarding, orders, reconciliation and reporting connected to your systems."
+        }
+      },
+      {
+        "name": {
+          "es": "Piloto",
+          "en": "Pilot"
+        },
+        "text": {
+          "es": "Pocos clientes y límites bajos para validar flujos, tiempos y soporte del custodio.",
+          "en": "Few clients and low limits to validate flows, timings and custodian support."
+        }
+      },
+      {
+        "name": {
+          "es": "Lanzamiento y seguimiento",
+          "en": "Launch and oversight"
+        },
+        "text": {
+          "es": "Revisión periódica del proveedor: incidentes, SLA, auditorías y prueba del plan de salida.",
+          "en": "Periodic provider review: incidents, SLAs, audits and exit-plan testing."
+        }
+      }
+    ],
+    "noncustodial": [
+      {
+        "name": {
+          "es": "Análisis legal",
+          "en": "Legal analysis"
+        },
+        "text": {
+          "es": "Confirmar que el diseño no constituye custodia bajo MiCA: quién controla las claves y quién puede iniciar transferencias.",
+          "en": "Confirm the design is not custody under MiCA: who controls the keys and who can initiate transfers."
+        }
+      },
+      {
+        "name": {
+          "es": "Tecnología de claves",
+          "en": "Key technology"
+        },
+        "text": {
+          "es": "MPC o multisig, reparto de claves, recuperación y qué parte opera tu entidad.",
+          "en": "MPC or multisig, key distribution, recovery and which part your institution runs."
+        }
+      },
+      {
+        "name": {
+          "es": "Experiencia del cliente",
+          "en": "Client experience"
+        },
+        "text": {
+          "es": "Alta de claves, firma de operaciones y recuperación explicadas sin fricción.",
+          "en": "Key setup, transaction signing and recovery explained without friction."
+        }
+      },
+      {
+        "name": {
+          "es": "Integración y cumplimiento",
+          "en": "Integration and compliance"
+        },
+        "text": {
+          "es": "Travel Rule, monitorización y conexión con tus sistemas.",
+          "en": "Travel Rule, monitoring and connection to your systems."
+        }
+      },
+      {
+        "name": {
+          "es": "Piloto y lanzamiento",
+          "en": "Pilot and launch"
+        },
+        "text": {
+          "es": "Grupo reducido de clientes, soporte reforzado y métricas de recuperación.",
+          "en": "Small client group, reinforced support and recovery metrics."
+        }
+      }
+    ],
+    "hybrid": [
+      {
+        "name": {
+          "es": "Segmentación",
+          "en": "Segmentation"
+        },
+        "text": {
+          "es": "Qué activos, clientes y usos van a la capa propia y cuáles al custodio.",
+          "en": "Which assets, clients and uses go to the in-house layer and which to the custodian."
+        }
+      },
+      {
+        "name": {
+          "es": "Custodio para la capa delegada",
+          "en": "Custodian for the delegated layer"
+        },
+        "text": {
+          "es": "Due diligence, contrato y requisitos DORA para la parte externalizada.",
+          "en": "Due diligence, contract and DORA requirements for the outsourced part."
+        }
+      },
+      {
+        "name": {
+          "es": "Capa propia",
+          "en": "In-house layer"
+        },
+        "text": {
+          "es": "Infraestructura de claves, políticas y autorización o notificación para lo que prestas tú.",
+          "en": "Key infrastructure, policies and authorization or notification for what you provide yourself."
+        }
+      },
+      {
+        "name": {
+          "es": "Conciliación unificada",
+          "en": "Unified reconciliation"
+        },
+        "text": {
+          "es": "Una sola vista de saldos y reporting para el cliente, venga de la capa que venga.",
+          "en": "A single view of balances and client reporting, whichever layer they sit in."
+        }
+      },
+      {
+        "name": {
+          "es": "Lanzamiento por fases",
+          "en": "Phased launch"
+        },
+        "text": {
+          "es": "Empieza por la capa delegada y mueve volumen a la propia cuando esté probada.",
+          "en": "Start with the delegated layer and move volume in-house once it is proven."
+        }
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "es": "Autorización: ¿es CASP bajo MiCA, o entidad habilitada, en el Estado miembro adecuado?",
+      "en": "Authorization: is it a CASP under MiCA, or an eligible entity, in the right Member State?"
+    },
+    {
+      "es": "Segregación: ¿los activos de tus clientes quedan protegidos ante la insolvencia del proveedor?",
+      "en": "Segregation: are your clients' assets protected if the provider becomes insolvent?"
+    },
+    {
+      "es": "Certificaciones: SOC 2 Tipo II, ISO 27001 y HSM con certificación FIPS 140-2 o 140-3.",
+      "en": "Certifications: SOC 2 Type II, ISO 27001 and FIPS 140-2 or 140-3 certified HSMs."
+    },
+    {
+      "es": "Seguro: cobertura, límites y escenarios cubiertos (robo, fraude interno, pérdida de claves).",
+      "en": "Insurance: coverage, limits and scenarios covered (theft, insider fraud, key loss)."
+    },
+    {
+      "es": "Salida: cómo y en qué plazo migras activos y claves si cambias de proveedor.",
+      "en": "Exit: how and how fast you can migrate assets and keys if you switch provider."
+    },
+    {
+      "es": "DORA: SLA, derecho de auditoría, notificación de incidentes y subcontratación.",
+      "en": "DORA: SLAs, audit rights, incident notification and subcontracting."
+    },
+    {
+      "es": "Redes y activos: cobertura actual y plazo para añadir nuevas redes.",
+      "en": "Networks and assets: current coverage and lead time to add new networks."
+    },
+    {
+      "es": "Travel Rule y monitorización: qué soluciones integra y quién responde de cada control.",
+      "en": "Travel Rule and monitoring: which solutions it integrates and who owns each control."
+    }
+  ],
+  "entityNotes": {
+    "bank": {
+      "es": "Como entidad de crédito puedes prestar servicios de cripto-activos notificándolo a tu supervisor (art. 60 MiCA), sin una autorización CASP aparte. Revisa también el tratamiento prudencial de tus exposiciones a cripto-activos.",
+      "en": "As a credit institution you can provide crypto-asset services by notifying your supervisor (Art. 60 MiCA), without a separate CASP authorization. Also review the prudential treatment of your crypto-asset exposures."
+    },
+    "fund": {
+      "es": "En una gestora, la custodia de los activos de los fondos suele recaer en el depositario: comprueba que puede custodiar cripto-activos o security tokens y qué delegación admite.",
+      "en": "For an asset manager, safekeeping of fund assets usually sits with the depositary: check it can hold crypto-assets or security tokens and what delegation it allows."
+    },
+    "emi": {
+      "es": "Una EMI puede prestar algunos servicios de cripto-activos mediante notificación, con un alcance limitado: revisa qué servicios cubre antes de custodiar para terceros.",
+      "en": "An EMI can provide some crypto-asset services by notification, with a limited scope: check which services it covers before holding custody for third parties."
+    },
+    "exchange": {
+      "es": "Para operar con clientes de la UE necesitas autorización CASP; la custodia de los saldos de clientes es uno de los puntos que el supervisor revisa con más detalle.",
+      "en": "To serve EU clients you need CASP authorization; safekeeping of client balances is one of the areas the supervisor reviews most closely."
+    },
+    "corporate": {
+      "es": "Si solo custodias tu propia tesorería no prestas un servicio a terceros, y MiCA no te exige autorización por ello. La prioridad es la gobernanza interna: quién firma, con qué límites y cómo se contabiliza.",
+      "en": "If you only hold your own treasury you are not providing a service to third parties, and MiCA does not require authorization for it. The priority is internal governance: who signs, with what limits and how it is accounted for."
+    },
+    "family": {
+      "es": "Si gestionas solo patrimonio propio la custodia no es un servicio a terceros; si gestionas para varias familias o terceros, revisa si necesitas autorización.",
+      "en": "If you only manage your own wealth, custody is not a service to third parties; if you manage for several families or third parties, check whether you need authorization."
+    }
+  },
+  "refs": [
+    {
+      "name": {
+        "es": "MiCA, Reglamento (UE) 2023/1114",
+        "en": "MiCA, Regulation (EU) 2023/1114"
+      },
+      "text": {
+        "es": "Art. 75: custodia y administración de cripto-activos por cuenta de clientes. Art. 70: salvaguarda de los activos de clientes. Art. 60: servicios prestados por entidades financieras mediante notificación.",
+        "en": "Art. 75: custody and administration of crypto-assets on behalf of clients. Art. 70: safekeeping of clients' assets. Art. 60: services provided by financial entities by notification."
+      }
+    },
+    {
+      "name": {
+        "es": "DORA, Reglamento (UE) 2022/2554",
+        "en": "DORA, Regulation (EU) 2022/2554"
+      },
+      "text": {
+        "es": "Resiliencia operativa digital: gestión del riesgo TIC, incidentes y proveedores TIC (contrato, registro y plan de salida).",
+        "en": "Digital operational resilience: ICT risk management, incidents and ICT providers (contract, register and exit plan)."
+      }
+    },
+    {
+      "name": {
+        "es": "TFR, Reglamento (UE) 2023/1113",
+        "en": "TFR, Regulation (EU) 2023/1113"
+      },
+      "text": {
+        "es": "Travel Rule: datos de ordenante y beneficiario en cada transferencia de cripto-activos.",
+        "en": "Travel Rule: originator and beneficiary data on every crypto-asset transfer."
+      }
+    },
+    {
+      "name": {
+        "es": "Régimen piloto DLT, Reglamento (UE) 2022/858",
+        "en": "DLT Pilot Regime, Regulation (EU) 2022/858"
+      },
+      "text": {
+        "es": "Infraestructuras de mercado basadas en DLT para instrumentos financieros tokenizados.",
+        "en": "DLT-based market infrastructures for tokenized financial instruments."
+      },
+      "flag": "security_tokens"
+    }
+  ]
 }

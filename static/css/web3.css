@@ -1574,6 +1574,55 @@
 .res-pc.pros li::before { content: "+"; color: var(--pos); }
 .res-pc.cons li::before { content: "\2212"; color: var(--neg); }
 
+/* Resultado ampliado: por qué, despliegue, wallets, responsables y hoja de ruta */
+.res-h { margin: 34px 0 12px; font-size: 20px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+.res-lede { max-width: 70ch; font-size: 14.5px; line-height: 1.6; color: var(--body); }
+.res-small { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.res-note { padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, #E3A23B 14%, transparent); }
+
+.res-why-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 18px 28px; align-items: start; margin-top: 12px; }
+.res-box .res-bars { margin: 0; gap: 10px; }
+.res-bars li { display: grid; grid-template-columns: 96px minmax(0, 1fr) 24px; gap: 10px; align-items: center; font-size: 13.5px; color: var(--muted); }
+.res-bars i { display: block; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.res-bars b { display: block; height: 100%; border-radius: 4px; background: var(--muted); }
+.res-bars em { font-style: normal; font-size: 12px; text-align: right; }
+.res-bars li.is-on { color: var(--ink); }
+.res-bars li.is-on b { background: var(--accent-ui); }
+.res-box .res-why { margin: 0; gap: 8px; }
+.res-why li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; font-size: 13.5px; }
+.res-why li b { color: var(--pos); font-weight: 500; }
+
+.res-pcs.in { margin-top: 14px; }
+.res-pcs.in .res-pc ul { margin-top: 0; }
+
+.res-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.res-tiers .res-box { border-top-width: 3px; }
+.res-tiers .tier-cold { border-top-color: #3D78C2; }
+.res-tiers .tier-warm { border-top-color: #E3A23B; }
+.res-tiers .tier-hot { border-top-color: #C8643C; }
+.res-uses { margin: 12px 0 0; padding: 0 0 0 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.5; color: var(--body); }
+
+.res-raci { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.res-raci > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 14px; font-size: 14px; color: var(--ink); }
+.res-raci > div:nth-child(even) { background: var(--surface-2); }
+.res-raci .who { padding: 3px 10px; border-radius: 999px; font: 500 12px var(--font-mono); white-space: nowrap; }
+.who-you { background: color-mix(in srgb, var(--accent-ui) 14%, transparent); color: var(--accent); }
+.who-provider { background: color-mix(in srgb, var(--pos) 14%, transparent); color: var(--pos); }
+.who-shared { background: color-mix(in srgb, #E3A23B 18%, transparent); color: #9A6A10; }
+.who-client { background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
+[data-theme="dark"] .who-shared { color: #F2C46B; }
+
+.res-road { margin: 0; padding: 0; list-style: none; counter-reset: road; display: grid; gap: 0; }
+.res-road li { position: relative; display: grid; gap: 4px; padding: 0 0 18px 40px; counter-increment: road; font-size: 14px; line-height: 1.5; color: var(--body); }
+.res-road li::before { content: counter(road); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-ui); color: #fff; font: 500 12px var(--font-mono); }
+.res-road li:not(:last-child)::after { content: ""; position: absolute; left: 12.5px; top: 30px; bottom: 4px; width: 1px; background: var(--line); }
+.res-road b { font-weight: 500; color: var(--ink); }
+.res-det ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 8px; max-width: 75ch; font-size: 14px; line-height: 1.55; color: var(--body); }
+
+@media (max-width: 760px) {
+    .res-why-grid, .res-tiers { grid-template-columns: minmax(0, 1fr); }
+}
+
 .res-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 28px; }
 .res-disc { margin-top: 18px; font-size: 12px; line-height: 1.5; color: var(--muted); }
 
